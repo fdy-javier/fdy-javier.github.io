@@ -13,12 +13,12 @@
 <script>
   document.documentElement.classList.add("js");
   // The menu's choice lasts while the tab is open; otherwise the browser's languages: the first of them
-  // that is Spanish, Chinese or Japanese (any variant: es-ES, es-419, zh-CN, zh-TW, ja-JP...), else English
+  // that is Spanish, Portuguese, Chinese, Japanese, Korean or Russian (any variant: es-419, pt-BR, pt-PT, zh-TW...), else English
   var saved = null;
   try { localStorage.removeItem("lang"); saved = sessionStorage.getItem("lang"); } catch (e) {}
   var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
   var found = "en";
-  for (var i = 0; i < langs.length; i++) { var m = /^(es|zh|ja)(-|_|$)/i.exec(langs[i]); if (m) { found = m[1].toLowerCase(); break; } }
+  for (var i = 0; i < langs.length; i++) { var m = /^(es|pt|zh|ja|ko|ru)(-|_|$)/i.exec(langs[i]); if (m) { found = m[1].toLowerCase(); break; } }
   document.documentElement.lang = saved || found;
 </script>
 <script type="importmap">
@@ -26,7 +26,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&text=TABLENIGHT&display=block" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&text=MarioMake3DWld%20&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +94,7 @@
   @media (min-width: 768px) { .wrap { width: min(100% - 64px, 1240px); } }
 
   .display {
-    font-family: "Anybody", "Hanken Grotesk", sans-serif;
+    font-family: "Anybody", "Unbounded", "Hanken Grotesk", sans-serif;
     font-weight: 800;
     font-variation-settings: "wdth" 112;
     letter-spacing: -0.015em;
@@ -126,7 +126,8 @@
 
   /* Chinese and Japanese: the page's fonts have no such letters, so the system's take over */
   :lang(zh) body, :lang(ja) body { font-family: "Hanken Grotesk", "Microsoft YaHei", "PingFang SC", "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK SC", system-ui, sans-serif; }
-  :lang(zh) .display, :lang(ja) .display, :lang(zh) .hero-role, :lang(ja) .hero-role, :lang(zh) .cell h3, :lang(ja) .cell h3 { letter-spacing: 0; }
+  :lang(ko) body { font-family: "Hanken Grotesk", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", system-ui, sans-serif; }
+  :lang(zh) .display, :lang(ja) .display, :lang(ko) .display, :lang(ru) .display, :lang(zh) .hero-role, :lang(ja) .hero-role, :lang(ko) .hero-role, :lang(ru) .hero-role, :lang(zh) .cell h3, :lang(ja) .cell h3, :lang(ko) .cell h3, :lang(ru) .cell h3 { letter-spacing: 0; }
 
   /* The language menu */
   .lang-menu { position: relative; }
@@ -139,7 +140,7 @@
   .lang-menu.is-open .lang-list { transform: none; opacity: 1; pointer-events: auto; }
   .lang-list button {
     width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 0; border-radius: 10px;
-    background: transparent; color: var(--ink); font: 600 1rem "Hanken Grotesk", "Microsoft YaHei", "Yu Gothic UI", sans-serif; cursor: pointer; text-align: left;
+    background: transparent; color: var(--ink); font: 600 1rem "Hanken Grotesk", "Microsoft YaHei", "Yu Gothic UI", "Malgun Gothic", sans-serif; cursor: pointer; text-align: left;
     transition: background-color .15s var(--ease), transform .25s var(--ease-back);
   }
   .lang-list button:hover, .lang-list button:focus-visible { background: color-mix(in srgb, var(--yellow) 16%, transparent); transform: translateX(3px); outline: none; }
@@ -236,7 +237,7 @@
 
   .hero-role {
     display: inline-flex; align-items: center; gap: 14px;
-    font-family: "Anybody", sans-serif; font-weight: 800; font-variation-settings: "wdth" 110;
+    font-family: "Anybody", "Unbounded", sans-serif; font-weight: 800; font-variation-settings: "wdth" 110;
     font-size: clamp(1.35rem, 2.1vw, 1.9rem); line-height: 1.08; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap;
   }
   @media (max-width: 560px) { .hero-role { white-space: normal; font-size: 1.3rem; } }
@@ -355,7 +356,7 @@
     transform: translate(var(--tx, 0px), var(--ty, 0px)); transition: transform .5s var(--ease-back); }
   .spin-badge:hover { transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(1.08); }
   .sb-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; will-change: transform; }
-  .sb-ring text { font: 800 10.4px "Anybody", sans-serif; font-variation-settings: "wdth" 112; letter-spacing: .14em; fill: var(--ink); }
+  .sb-ring text { font: 800 10.4px "Anybody", "Unbounded", sans-serif; font-variation-settings: "wdth" 112; letter-spacing: .14em; fill: var(--ink); }
   .sb-core { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); color: var(--btn-ink);
     border: 2px solid var(--btn-ink); box-shadow: 0 4px 0 var(--btn-ink); transition: transform .4s var(--ease-back); }
   .sb-core svg { width: 30px; height: 30px; fill: currentColor; }
@@ -388,7 +389,7 @@
   .tm-track { display: flex; width: max-content; gap: 44px; animation: marquee 32s linear infinite; }
   .tech-marquee:hover .tm-track { animation-play-state: paused; }
   @keyframes marquee { to { transform: translateX(-50%); } }
-  .tm-item { display: inline-flex; align-items: center; gap: 10px; font-family: "Anybody", sans-serif; font-weight: 750; font-variation-settings: "wdth" 106; font-size: 1.15rem; color: var(--ink-2); white-space: nowrap; }
+  .tm-item { display: inline-flex; align-items: center; gap: 10px; font-family: "Anybody", "Unbounded", sans-serif; font-weight: 750; font-variation-settings: "wdth" 106; font-size: 1.15rem; color: var(--ink-2); white-space: nowrap; }
   .tm-item svg { width: 1.5em; height: 1.5em; fill: var(--c); }
 
   /* Placeholder slots: the hint sits under the media and shows only while the file is missing */
@@ -433,7 +434,7 @@
   .facts--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts > div { display: grid; grid-template-rows: auto 1fr; gap: 6px; align-content: start; }
   .facts dd {
-    grid-row: 1; margin: 0; font-family: "Anybody", sans-serif; font-weight: 760;
+    grid-row: 1; margin: 0; font-family: "Anybody", "Unbounded", sans-serif; font-weight: 760;
     font-variation-settings: "wdth" 108; letter-spacing: -0.01em;
     font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1;
   }
@@ -558,14 +559,14 @@
   .tn-shadow { background: radial-gradient(ellipse 46% 40% at 50% 54%, rgb(0 0 0 / .62), transparent 72%); }
   .tn-sticker { filter: drop-shadow(0 8px 16px rgb(0 0 0 / .45)); }
   .tn-words, .tn-sticker { pointer-events: none; overflow: visible; }
-  .tn-title text { font-family: "Shrikhand", "Anybody", sans-serif; font-size: 60px; }
+  .tn-title text { font-family: "Shrikhand", "Anybody", "Unbounded", sans-serif; font-size: 60px; }
   .tn-fallback { display: none; object-fit: contain; }
   .tn-title.no-3d .tn-fallback { display: block; }
   .tn-title.no-3d > :not(.tn-fallback) { display: none; }
   .tn-models.is-hot { cursor: pointer; }
 
   .ai-box { border-left: 3px solid var(--yellow); padding: 4px 0 4px 20px; display: grid; gap: 12px; }
-  .ai-box h4 { font-family: "Anybody", sans-serif; font-weight: 750; font-variation-settings: "wdth" 104; font-size: 1.25rem; }
+  .ai-box h4 { font-family: "Anybody", "Unbounded", sans-serif; font-weight: 750; font-variation-settings: "wdth" 104; font-size: 1.25rem; }
   .ai-box ul { padding-left: 18px; display: grid; gap: 8px; color: var(--wt-2); }
   .ai-box li::marker { color: var(--yellow); }
 
@@ -595,7 +596,7 @@
 
   /* Minecraft clone: blocky letters */
   .mc-title {
-    font-family: "Anybody", sans-serif; font-weight: 850; font-variation-settings: "wdth" 96;
+    font-family: "Anybody", "Unbounded", sans-serif; font-weight: 850; font-variation-settings: "wdth" 96;
     font-size: clamp(2.6rem, 4.6vw, 3.9rem); line-height: .95; letter-spacing: -0.01em; color: #eaf3e6;
     text-shadow: 2px 2px 0 #3c6e3f, 4px 4px 0 #2f5a33, 6px 6px 0 #234628, 8px 8px 0 #18331d, 10px 14px 24px rgb(0 0 0 / .5);
   }
@@ -609,7 +610,7 @@
   .mm-logo.no-3d { aspect-ratio: auto; margin: 0; cursor: default; }
   .mm-logo.no-3d .mm-fallback {
     position: static; width: auto; height: auto; clip-path: none; white-space: normal;
-    font: 400 clamp(2.4rem, 4.4vw, 3.7rem)/1 "Lilita One", "Anybody", sans-serif; color: #fff;
+    font: 400 clamp(2.4rem, 4.4vw, 3.7rem)/1 "Lilita One", "Anybody", "Unbounded", sans-serif; color: #fff;
     -webkit-text-stroke: 9px #171717; paint-order: stroke fill; text-shadow: 0 6px 0 #171717;
   }
   .mm-spark {
@@ -626,7 +627,7 @@
   .spec dt { grid-row: 2; color: var(--wt-2); font-size: .92rem; line-height: 1.35; }
   .spec dd {
     grid-row: 1; margin: 0; display: flex; align-items: center; gap: .38em; color: var(--c);
-    font-family: "Anybody", sans-serif; font-weight: 800; font-variation-settings: "wdth" 104;
+    font-family: "Anybody", "Unbounded", sans-serif; font-weight: 800; font-variation-settings: "wdth" 104;
     font-size: clamp(1.4rem, 2.2vw, 1.95rem); line-height: 1; letter-spacing: -0.01em; white-space: nowrap;
   }
   .spec svg { width: 1.08em; height: 1.08em; fill: currentColor; flex: none; }
@@ -673,7 +674,7 @@
   .special { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 16px; }
   @media (min-width: 900px) { .special { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .cell--llm { grid-row: span 3; } }
   .cell { border-radius: 12px 40px 12px 40px; padding: clamp(24px, 3vw, 40px); background: var(--surface); display: grid; gap: 14px; align-content: start; }
-  .cell h3 { font-family: "Anybody", sans-serif; font-weight: 780; font-variation-settings: "wdth" 108; letter-spacing: -0.01em; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.05; }
+  .cell h3 { font-family: "Anybody", "Unbounded", sans-serif; font-weight: 780; font-variation-settings: "wdth" 108; letter-spacing: -0.01em; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.05; }
   .cell p { max-width: 52ch; }
   .cell--llm { background: radial-gradient(130% 100% at 20% 0%, #4a2a12 0%, var(--w-tn) 62%); color: #f4efe9; align-content: space-between; min-height: 380px; --ring-gap: var(--w-tn); }
   .cell--llm p { color: #e2d8cd; font-size: 1.125rem; }
@@ -689,7 +690,7 @@
   .sc-head { display: grid; gap: clamp(14px, 2vw, 22px); justify-items: center; text-align: center; }
   .sc-title { position: relative; width: min(100%, 1080px); aspect-ratio: 6.2; display: grid; place-items: center; }
   .sc-title-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .sc-title-text { font-size: clamp(3rem, 13vw, 11rem); font-weight: 900; font-variation-settings: "wdth" 125; text-transform: uppercase; letter-spacing: 0; }
+  .sc-title-text { font-size: clamp(2.2rem, 9.5vw, 7.5rem); font-weight: 900; font-variation-settings: "wdth" 125; text-transform: uppercase; letter-spacing: 0; }
   .sc-title.has-3d .sc-title-text { color: transparent; user-select: none; }
   .sc-lede { max-width: 58ch; font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.5; color: var(--ink-2); text-wrap: balance; }
   .sc-stage { position: relative; margin-top: clamp(20px, 3.5vw, 44px); }
@@ -698,6 +699,9 @@
   .sc-hint { margin-top: 6px; text-align: center; color: var(--ink-3); font-size: .95rem; }
   .sc-hint-tap { display: none; }
   @media (hover: none) { .sc-hint-hover { display: none; } .sc-hint-tap { display: inline; } }
+  .bh { margin-top: clamp(40px, 6vw, 72px); aspect-ratio: 21 / 9; border-radius: 12px 40px 12px 40px; overflow: hidden; background: #05040c; }
+  @media (max-width: 640px) { .bh { aspect-ratio: 4 / 3; } }
+  .bh canvas { width: 100%; height: 100%; }
   .showcase.no-3d .sc-stage, .showcase.no-3d .sc-hint { display: none; }
   .showcase.no-3d .sc-list { display: grid; gap: 10px; max-width: 60ch; margin: 32px auto 0; padding-left: 20px; color: var(--ink-2); }
 
@@ -716,14 +720,14 @@
     background: var(--cream); border: 2px solid var(--btn-ink); border-top: 0; border-left: 0; border-radius: 0 0 5px 0;
     transform: rotate(45deg); box-shadow: 4px 4px 0 -1px var(--btn-ink);
   }
-  .sc-bubble b { font-family: "Anybody", sans-serif; font-weight: 850; font-variation-settings: "wdth" 112; font-size: 1.3rem; line-height: 1.05; }
+  .sc-bubble b { font-family: "Anybody", "Unbounded", sans-serif; font-weight: 850; font-variation-settings: "wdth" 112; font-size: 1.3rem; line-height: 1.05; }
   .sc-bubble span { display: block; }
   .sc-bubble i { display: block; font-style: normal; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #6b6f78; }
-  :lang(zh) .sc-bubble i, :lang(ja) .sc-bubble i { letter-spacing: 0; }
+  :lang(zh) .sc-bubble i, :lang(ja) .sc-bubble i, :lang(ko) .sc-bubble i { letter-spacing: 0; }
 
   /* How I work, under contact */
   .work { display: grid; gap: 18px; margin-block: clamp(16px, 3vw, 32px); }
-  .work-title { font-family: "Anybody", sans-serif; font-weight: 780; font-variation-settings: "wdth" 108; font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+  .work-title { font-family: "Anybody", "Unbounded", sans-serif; font-weight: 780; font-variation-settings: "wdth" 108; font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
   .work-grid { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
   @media (min-width: 820px) { .work-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
   .work-cell { display: grid; gap: 10px; align-content: start; padding: clamp(22px, 2.6vw, 32px); border-radius: 12px 40px 12px 40px; background: var(--surface); }
@@ -1268,6 +1272,7 @@
       <div class="sc-bubble" role="status" aria-live="polite"></div>
     </div>
     <p class="sc-hint" data-reveal style="--d:3"><span class="sc-hint-hover" data-i18n="sc.hint.hover">Hover a block to see where its effect comes from.</span><span class="sc-hint-tap" data-i18n="sc.hint.tap">Tap a block to see where its effect comes from.</span></p>
+    <div class="bh" data-reveal aria-hidden="true"><canvas></canvas></div>
     <ul class="sr-only sc-list"></ul>
   </section>
 
@@ -1329,7 +1334,7 @@
       </div>
       <div class="cell cell--web" data-reveal style="--d:4">
         <h3 data-i18n="web.title">Web design and development</h3>
-        <p data-i18n="web.text">I design and code websites like the one you're looking at: 3D with three.js, shaders, animation and four languages.</p>
+        <p data-i18n="web.text">I design and code websites like the one you're looking at: 3D with three.js, shaders, animation and seven languages.</p>
         <p class="craft-tools">HTML, CSS, JavaScript, three.js, GLSL</p>
       </div>
       <div class="cell cell--ports" data-reveal style="--d:5">
@@ -1535,7 +1540,7 @@
     "mc.note": "No se puede hacer público porque usa assets de Minecraft. Sin relación con Mojang ni Microsoft.",
     "re.link": "Ver ejemplos",
     "web.title": "Diseño y desarrollo web",
-    "web.text": "Diseño y programo páginas web como esta que están viendo: 3D con three.js, shaders, animación y cuatro idiomas.",
+    "web.text": "Diseño y programo páginas web como esta que están viendo: 3D con three.js, shaders, animación y siete idiomas.",
     "sc.lede": "¿Les interesa un efecto, un shader o un sistema de algún juego? Díganme cuál. Lo descompilo, lo extraigo y lo reconstruyo para que lo puedan usar en su proyecto. Estos son algunos que ya reconstruí:",
     "sc.hint.hover": "Pasa el mouse sobre un bloque para ver de dónde viene su efecto.",
     "sc.hint.tap": "Toca un bloque para ver de dónde viene su efecto.",
@@ -1547,12 +1552,12 @@
     "sc.invisible.base": "Los bloques ocultos de Super Mario 3D World, como los revela un pisotón",
     "sc.liquid.name": "Agua",
     "sc.liquid.base": "El agua real: refracción, ondas y un color que se oscurece con el grosor",
-    "sc.platinum.name": "Platino arcoíris",
-    "sc.platinum.base": "Platino con una película fina encima, como los colores de una pompa de jabón",
+    "sc.prophecy.name": "Panel de profecía",
+    "sc.prophecy.base": "Los paneles de la profecía de Deltarune, capítulo 4",
     "sc.jelly.name": "Gelatina",
     "sc.jelly.base": "Una gelatina: un cuerpo blando que tiembla cuando lo tocas",
-    "sc.classic.name": "Clásico",
-    "sc.classic.base": "Los bloques ? de Super Mario 3D World",
+    "sc.pixel.name": "Píxeles y contorno",
+    "sc.pixel.base": "El filtro de bordes de Pokémon X: baja resolución y una línea negra donde salta la profundidad",
     "work.remote.big": "Remoto",
     "work.remote.lead": "Si el puesto es remoto:",
     "work.remote.1": "Desde México, en el horario de su equipo",
@@ -1655,7 +1660,7 @@
     "mc.note": "因为使用了《我的世界》的素材，所以无法公开。与 Mojang 和微软无关。",
     "re.link": "查看示例",
     "web.title": "网页设计与开发",
-    "web.text": "我设计并编写网站，就像你正在看的这个：three.js 3D、着色器、动画和四种语言。",
+    "web.text": "我设计并编写网站，就像你正在看的这个：three.js 3D、着色器、动画和七种语言。",
     "sc.lede": "对某款游戏里的某个效果、着色器或系统感兴趣？告诉我是哪一个。我会把它反编译、提取出来，再重建成你的项目能直接用的版本。下面是我已经重建过的几个：",
     "sc.hint.hover": "把鼠标移到方块上，看看它的效果来自哪里。",
     "sc.hint.tap": "点一下方块，看看它的效果来自哪里。",
@@ -1667,12 +1672,12 @@
     "sc.invisible.base": "《超级马力欧3D世界》里的隐藏砖块，被臀部冲击显现时的样子",
     "sc.liquid.name": "水",
     "sc.liquid.base": "真实的水：折射、波纹，越厚颜色越深",
-    "sc.platinum.name": "彩虹铂金",
-    "sc.platinum.base": "覆有薄膜的铂金，就像肥皂泡上的颜色",
+    "sc.prophecy.name": "预言面板",
+    "sc.prophecy.base": "《三角符文》第四章的预言面板",
     "sc.jelly.name": "果冻",
     "sc.jelly.base": "果冻：一戳就会晃动的软体",
-    "sc.classic.name": "经典",
-    "sc.classic.base": "《超级马力欧3D世界》的问号砖块",
+    "sc.pixel.name": "像素与描边",
+    "sc.pixel.base": "《精灵宝可梦 X》的描边滤镜：低分辨率，并在深度突变处画上黑线",
     "work.remote.big": "远程",
     "work.remote.lead": "如果是远程职位：",
     "work.remote.1": "人在墨西哥，按你团队的时间工作",
@@ -1775,7 +1780,7 @@
     "mc.note": "Minecraftの素材を使っているため、公開できません。MojangおよびMicrosoftとは関係ありません。",
     "re.link": "例を見る",
     "web.title": "Webデザインと開発",
-    "web.text": "今ご覧のようなWebサイトをデザインしてコーディングします。three.jsの3D、シェーダー、アニメーション、4か国語対応まで。",
+    "web.text": "今ご覧のようなWebサイトをデザインしてコーディングします。three.jsの3D、シェーダー、アニメーション、7か国語対応まで。",
     "sc.lede": "どこかのゲームのエフェクト、シェーダー、システムに興味がありますか？どれか教えてください。逆コンパイルして取り出し、あなたのプロジェクトで使える形に作り直します。これまでに作り直したものをいくつか紹介します。",
     "sc.hint.hover": "ブロックにカーソルを合わせると、エフェクトの元ネタが見られます。",
     "sc.hint.tap": "ブロックをタップすると、エフェクトの元ネタが見られます。",
@@ -1787,12 +1792,12 @@
     "sc.invisible.base": "スーパーマリオ 3Dワールドの隠しブロック（ヒップドロップで現れた姿）",
     "sc.liquid.name": "水",
     "sc.liquid.base": "本物の水：屈折、波紋、厚みで深まる色",
-    "sc.platinum.name": "レインボープラチナ",
-    "sc.platinum.base": "薄い膜をまとったプラチナ。シャボン玉の色のように",
+    "sc.prophecy.name": "予言のパネル",
+    "sc.prophecy.base": "DELTARUNE チャプター4の予言のパネル",
     "sc.jelly.name": "ゼリー",
     "sc.jelly.base": "ゼリー：つつくとぷるぷる揺れるやわらかい体",
-    "sc.classic.name": "クラシック",
-    "sc.classic.base": "スーパーマリオ 3Dワールドの？ブロック",
+    "sc.pixel.name": "ピクセルと輪郭線",
+    "sc.pixel.base": "ポケットモンスター Xのエッジフィルター：低解像度で、奥行きが変わる部分に黒い線",
     "work.remote.big": "リモート",
     "work.remote.lead": "リモートの場合：",
     "work.remote.1": "メキシコから、チームの勤務時間に合わせて",
@@ -1804,8 +1809,368 @@
     "ports.text": "Windows、Linux、macOS、Android（APK）向けにビルドを書き出し、BlakjalatroやTable Nightのようにコントローラーに完全対応させます。",
   };
 
-  const DICTS = { es: ES, zh: ZH, ja: JA };
-  const LANGS = [["en", "EN", "English"], ["es", "ES", "Español"], ["zh", "中", "中文"], ["ja", "日", "日本語"]];
+  const KO = {
+    "meta.title": "Javier Sandoval, 테크니컬 게임 디자이너",
+    "skip": "본문으로 건너뛰기",
+    "hand": "내 게임",
+    "shots.prev": "이전 스크린샷",
+    "shots.next": "다음 스크린샷",
+    "lb.prev": "이전 스크린샷",
+    "lb.next": "다음 스크린샷",
+    "lb.close": "닫기",
+    "c.prev": "이전 게임",
+    "c.next": "다음 게임",
+    "tools": "사용하는 도구",
+    "badge": "BLAKJALATRO · STEAM 출시 · ",
+    "tag.steam": "STEAM 출시 · STEAM 출시 · ",
+    "tag.soon": "출시 예정 · 출시 예정 · ",
+    "tag.private": "비공개 프로젝트 · 비공개 프로젝트 · ",
+    "nav.games": "프로젝트",
+    "nav.craft": "하는 일",
+    "nav.about": "소개",
+    "nav.contact": "연락처",
+    "hero.role": "프로그래머 / 디자이너",
+    "hero.role.sub": "(테크니컬 디자이너)",
+    "chip.video": "영상 편집",
+    "chip.ai": "AI / LLM",
+    "video.title": "영상 편집",
+    "video.text": "Steam에 출시한 제 게임의 트레일러는 게임플레이 녹화부터 음악에 맞춘 편집까지 모두 직접 작업했습니다.",
+    "video.link": "Blakjalatro 트레일러 보기",
+    "hero.lede": "아이디어 단계부터 Steam 출시까지 게임을 완성합니다. 코드, 시스템 디자인, 디렉션을 맡습니다.",
+    "hero.cta": "프로젝트 보기",
+    "games.title": "개인 프로젝트",
+    "games.sub": "혼자 만드는 게임입니다. 프로그래밍, 디자인, 디렉션을 직접 합니다.",
+    "steam": "Steam 페이지",
+    "more": "프로젝트 소개",
+    "tip.steam": "Steam 페이지 보기",
+    "tip.private": "비공개 프로젝트입니다. 연락 주시면 자세히 보여 드립니다",
+    "wishlist": "Steam 찜 목록에 추가",
+    "dev.status": "개발 중",
+    "bj.card": "카드 뒤집기",
+    "blak.status": "Steam에서 판매 중",
+    "blak.desc": "조커가 테이블의 규칙을 비트는 블랙잭 로그라이크입니다. Clickteam Fusion 프로토타입으로 시작해 출시를 위해 Godot으로 다시 만들었습니다.",
+    "spec.engine": "엔진",
+    "spec.engine.fwd": "엔진, Forward+ 렌더러",
+    "spec.language": "언어",
+    "spec.steam": "도전 과제, 클라우드 저장, 컨트롤러",
+    "spec.ai": "AI 게임 마스터",
+    "spec.online": "온라인 플레이",
+    "spec.models": "3D 모델, 스크립트로 제작",
+    "spec.physics": "물리",
+    "spec.render": "렌더링",
+    "tn.status": "Steam 출시 예정",
+    "tn.desc": "친구들과 함께하는 3D 테이블 게임입니다. 각자 캐릭터의 행동을 입력하면 게임 마스터가 판정합니다. 마스터는 친구, 게임 자체, 또는 LLM이 맡습니다. 보드는 불, 물, 붕괴, 폭풍으로 반응합니다.",
+    "tn.ai.title": "LLM 게임 마스터",
+    "tn.ai.1": "사람 마스터와 같은 타입 지정 도구로 플레이합니다. 게임이 모든 호출을 검증하고, 숫자와 죽음은 모델이 아니라 주사위가 결정합니다.",
+    "tn.ai.2": "Anthropic, OpenAI, Groq, Gemini, OpenRouter를 하나의 클라이언트로 지원하며, 할당량이 소진되면 자동으로 다른 모델로 전환합니다.",
+    "tn.ai.3": "2단계 검수: 모델이 금지된 행동을 표시하고, 규칙 기반 필터는 AI 없이도 이를 잡아냅니다.",
+    "tn.ai.4": "모델이 실패하거나 거부해도 규칙 기반 심판이 턴을 이어 갑니다.",
+    "ins.desc": "침실 하나에서 벌어지는 심리 공포 게임입니다. 기말고사 주간의 과제를 PC로 끝내며 다섯 밤을 버티고, 낮에는 상점과 미니게임이 있는 동네 지도에서 하루를 보냅니다.",
+    "mc.title": "마인크래프트 클론",
+    "mc.desc": "Bevy 기반으로 Rust로 작성한 저만의 복셀 샌드박스 엔진입니다. 절차적 월드, AI를 갖춘 몹, 유체, 레드스톤, 음성 채팅이 되는 LAN 멀티플레이를 지원합니다.",
+    "fact.lines": "Rust 코드 줄 수",
+    "fact.tests": "자동화 테스트",
+    "fact.tests.value": "1,483",
+    "mario.status": "팬 프로젝트",
+    "mario.desc": "Super Mario 3D World의 요소로 만든 레벨 제작 게임입니다. 플레이 가능한 마리오, 3D 코스 에디터, 승자에게 왕관을 주는 로컬 멀티플레이를 갖췄습니다. 이동, 카메라, 애니메이션은 상태 하나하나까지 원작과 맞췄습니다.",
+    "fact.states": "지금까지 맞춘 플레이어 상태",
+    "mario.note": "비상업적 팬 프로젝트이며 Nintendo와 관련이 없습니다. Nintendo의 에셋을 사용하므로 공개할 수 없습니다.",
+    "private.text": "Blakjalatro를 제외한 모든 게임은 아직 비공개입니다. 관심 있는 게임이 있다면 라이브 데모나 비공개 빌드로 자세히 보여 드릴 수 있습니다.",
+    "private.cta": "데모 요청",
+    "craft.title": "하는 일",
+    "craft.code.word": "코드",
+    "craft.code.text": "엔진, 게임플레이, 네트워크, 도구, 셰이더. Rust 복셀 엔진부터 Godot의 Steam 연동, 레벨과 소품, 스토어 아트를 생성하는 스크립트까지 다룹니다.",
+    "craft.design.word": "디자인",
+    "craft.design.text": "규칙, 밸런스, 레벨, 인터페이스. 메커니즘이 재미있어질 때까지 프로토타입을 만들고 수치로 다듬습니다.",
+    "craft.design.tools": "시스템, 경제, UI, 레벨 디자인",
+    "craft.direction.word": "디렉션",
+    "craft.direction.text": "범위, 아트 디렉션, 출시. 각 게임의 방향을 정하고, 출시 가능한 상태를 유지하며 Steam 페이지까지 이끕니다.",
+    "llm.title": "게임 속 LLM",
+    "llm.text": "게임의 규칙을 지키는 AI입니다. 모델은 타입 지정 도구로 행동하고, 게임이 모든 호출을 검증하며, 모델이 실패해도 플레이는 계속됩니다. Table Night의 게임 마스터로 구현했습니다.",
+    "llm.link": "Table Night 보기",
+    "re.title": "리버스 엔지니어링",
+    "re.text": "출시된 게임의 셰이더, 카메라, 이동감이 마음에 드시나요? 디컴파일한 코드, 디스어셈블리, 생성된 셰이더로 분석해 귀사의 엔진에 맞게 다시 만듭니다.",
+    "re.tools": "Ghidra, Java 디컴파일러, UndertaleModTool",
+    "re.link": "예시 보기",
+    "loc.title": "스페인어 현지화",
+    "loc.text": "스페인어가 모국어입니다. 게임의 텍스트와 UI를 멕시코식, 중립 라틴아메리카식, 스페인식 등 어떤 스페인어 방언으로든 현지화할 수 있으며, 첫날부터 i18n을 구성합니다.",
+    "about.title": "소개",
+    "about.text": "Javier Sandoval입니다. 대부분 혼자 게임을 만들기 때문에 코드 작성, 규칙 설계, 아트 디렉션, 빌드 출시까지 전 과정을 맡습니다.",
+    "contact.text": "정규직, 계약직, 협업 제안을 환영합니다.",
+    "contact.resume": "이력서 (PDF)",
+    "mc.note": "Minecraft의 에셋을 사용하므로 공개할 수 없습니다. Mojang 및 Microsoft와 관련이 없습니다.",
+    "web.title": "웹 디자인 및 개발",
+    "web.text": "지금 보고 계신 웹사이트처럼 디자인하고 코딩합니다. three.js 3D, 셰이더, 애니메이션, 7개 언어까지 지원합니다.",
+    "sc.lede": "어떤 게임의 효과, 셰이더, 시스템에 관심이 있으신가요? 알려 주세요. 디컴파일하고 추출해 귀사의 프로젝트에서 쓸 수 있도록 다시 만듭니다. 이미 다시 만든 몇 가지입니다:",
+    "sc.hint.hover": "블록에 마우스를 올리면 효과의 출처를 볼 수 있습니다.",
+    "sc.hint.tap": "블록을 탭하면 효과의 출처를 볼 수 있습니다.",
+    "sc.based": "원작",
+    "sc.holo.name": "홀로그래픽",
+    "sc.holo.base": "Balatro의 홀로그래픽 에디션",
+    "sc.invisible.name": "투명 블록",
+    "sc.invisible.base": "엉덩이 찍기로 드러나는 Super Mario 3D World의 숨겨진 블록",
+    "sc.liquid.name": "물",
+    "sc.liquid.base": "실제 물: 굴절, 잔물결, 두께에 따라 깊어지는 색",
+    "sc.prophecy.name": "예언 패널",
+    "sc.prophecy.base": "DELTARUNE 챕터 4의 예언 패널",
+    "sc.jelly.name": "젤리",
+    "sc.jelly.base": "젤리: 건드리면 흔들리는 말랑한 물체",
+    "sc.pixel.name": "픽셀과 외곽선",
+    "sc.pixel.base": "Pokémon X의 엣지 필터: 낮은 해상도와 깊이가 달라지는 곳의 검은 선",
+    "work.title": "원격 또는 상주",
+    "work.remote.big": "원격",
+    "work.remote.lead": "원격 근무일 경우:",
+    "work.remote.1": "멕시코에서, 귀사 팀의 근무 시간에 맞춰",
+    "work.remote.2": "프로젝트에 필요하면 주말과 공휴일 포함",
+    "work.remote.3": "매일 진행 상황 보고",
+    "work.onsite.big": "상주",
+    "work.onsite.text": "상주 근무를 위한 이주도 환영합니다(취업 비자가 필요합니다).",
+    "ports.title": "플랫폼 및 컨트롤러",
+    "ports.text": "Windows, Linux, macOS, Android(APK)용 빌드를 내보내고, Blakjalatro와 Table Night처럼 컨트롤러를 완전히 지원합니다.",
+  };
+
+  const PT = {
+    "meta.title": "Javier Sandoval, designer técnico de jogos",
+    "skip": "Ir para o conteúdo",
+    "hand": "Os meus jogos",
+    "shots.prev": "Imagens anteriores",
+    "shots.next": "Imagens seguintes",
+    "lb.prev": "Imagem anterior",
+    "lb.next": "Imagem seguinte",
+    "lb.close": "Fechar",
+    "c.prev": "Jogo anterior",
+    "c.next": "Jogo seguinte",
+    "tools": "Ferramentas que uso",
+    "badge": "BLAKJALATRO · JÁ NA STEAM · ",
+    "tag.steam": "JÁ NA STEAM · JÁ NA STEAM · ",
+    "tag.soon": "EM BREVE · EM BREVE · ",
+    "tag.private": "PROJETO PRIVADO · PROJETO PRIVADO · ",
+    "nav.games": "Projetos",
+    "nav.craft": "O que faço",
+    "nav.about": "Sobre mim",
+    "nav.contact": "Contato",
+    "hero.role": "Programador / Designer",
+    "hero.role.sub": "(Designer técnico)",
+    "chip.video": "Edição de vídeo",
+    "chip.ai": "IA / LLMs",
+    "video.title": "Edição de vídeo",
+    "video.text": "Editei todos os trailers dos meus jogos na Steam, da gravação do gameplay ao corte no ritmo da música.",
+    "video.link": "Ver o trailer de Blakjalatro",
+    "hero.lede": "Levo jogos da primeira ideia ao lançamento na Steam: código, design de sistemas e direção.",
+    "hero.cta": "Ver os meus projetos",
+    "games.title": "Projetos pessoais",
+    "games.sub": "Jogos que faço por conta própria: programo, projeto e dirijo.",
+    "steam": "Página na Steam",
+    "more": "Sobre o projeto",
+    "tip.steam": "Ver a página na Steam",
+    "tip.private": "Projeto privado: entre em contato e mostro em detalhe",
+    "wishlist": "Adicionar à lista de desejos na Steam",
+    "dev.status": "Em desenvolvimento",
+    "bj.card": "Virar a carta",
+    "blak.status": "Já na Steam",
+    "blak.desc": "Um roguelike de blackjack em que os curingas distorcem as regras da mesa. Começou como protótipo no Clickteam Fusion e refiz em Godot para o lançamento.",
+    "spec.engine": "Motor",
+    "spec.engine.fwd": "Motor, renderizador Forward+",
+    "spec.language": "Linguagem",
+    "spec.steam": "Conquistas, salvamento na nuvem e gamepads",
+    "spec.ai": "Mestre com IA",
+    "spec.online": "Jogo online",
+    "spec.models": "Modelos 3D, feitos por script",
+    "spec.physics": "Física",
+    "spec.render": "Renderização",
+    "tn.status": "Em breve na Steam",
+    "tn.desc": "Um jogo de mesa em 3D para grupos de amigos. Cada pessoa escreve o que a sua personagem faz e o mestre resolve: um amigo, o próprio jogo ou um LLM. O tabuleiro reage com fogo, água, desabamentos e tempestades.",
+    "tn.ai.title": "O mestre com LLM",
+    "tn.ai.1": "Joga com ferramentas tipadas, as mesmas de um mestre humano. O jogo valida cada chamada, e os números e as mortes são decididos pelos dados, nunca pelo modelo.",
+    "tn.ai.2": "Um único cliente para Anthropic, OpenAI, Groq, Gemini e OpenRouter, com troca automática de modelo quando uma cota acaba.",
+    "tn.ai.3": "Moderação em duas camadas: o modelo marca ações proibidas, e um filtro de regras as detecta mesmo sem IA.",
+    "tn.ai.4": "Se o modelo falhar ou recusar, um juiz de regras mantém o turno em andamento.",
+    "ins.desc": "Terror psicológico num único quarto. Sobreviva a cinco noites enquanto termina os trabalhos da semana de provas no PC e passe cada dia num mapa do bairro com lojas e minijogos.",
+    "mc.title": "Clone de Minecraft",
+    "mc.desc": "O meu próprio motor sandbox de voxels, escrito em Rust sobre Bevy: mundos procedurais, mobs com IA, fluidos, redstone e multijogador em LAN com chat de voz.",
+    "fact.lines": "Linhas de Rust",
+    "fact.tests": "Testes automatizados",
+    "fact.tests.value": "1.483",
+    "mario.status": "Projeto de fã",
+    "mario.desc": "Um criador de níveis com as peças de Super Mario 3D World: Mario jogável, editor de fases em 3D e multijogador local com coroa para o vencedor. Movimento, câmera e animações seguem o original, estado por estado.",
+    "fact.states": "Estados do jogador já replicados",
+    "mario.note": "Projeto de fã sem fins comerciais e sem relação com a Nintendo. Não pode ser público porque usa assets da Nintendo.",
+    "private.text": "Tudo, exceto Blakjalatro, é privado por enquanto. Se algum destes jogos interessar, posso mostrar em detalhe numa demo ao vivo ou numa build privada.",
+    "private.cta": "Pedir uma demo",
+    "craft.title": "O que faço",
+    "craft.code.word": "Código",
+    "craft.code.text": "Motores, gameplay, rede, ferramentas e shaders. De um motor de voxels em Rust à integração com a Steam em Godot, além dos scripts que geram os meus níveis, objetos e arte de loja.",
+    "craft.design.word": "Design",
+    "craft.design.text": "Regras, balanceamento, níveis e interfaces. Faço protótipos até uma mecânica ser divertida e depois ajusto com números.",
+    "craft.design.tools": "Sistemas, economia, UI, design de níveis",
+    "craft.direction.word": "Direção",
+    "craft.direction.text": "Escopo, direção de arte e lançamento. Decido o que cada jogo é, mantenho-o viável e levo-o até a página na Steam.",
+    "llm.title": "LLMs em jogos",
+    "llm.text": "IA que respeita as regras do jogo. O modelo age com ferramentas tipadas, o jogo valida cada chamada e a partida continua se o modelo falhar. Construí isso como o mestre de Table Night.",
+    "llm.link": "Ver Table Night",
+    "re.title": "Engenharia reversa",
+    "re.text": "Gostam de como um shader, uma câmera ou um movimento funciona num jogo publicado? Desmonto-o com código descompilado, desassemblagem e os seus shaders gerados, e reconstruo-o para o vosso motor.",
+    "re.tools": "Ghidra, descompiladores de Java, UndertaleModTool",
+    "re.link": "Ver exemplos",
+    "loc.title": "Localização para espanhol",
+    "loc.text": "O espanhol é a minha língua materna. Posso localizar os textos e a UI do jogo para qualquer dialeto do espanhol, do mexicano ou neutro latino-americano ao de Espanha, com a internacionalização pronta desde o primeiro dia.",
+    "about.title": "Sobre mim",
+    "about.text": "Sou Javier Sandoval. Faço jogos quase sempre sozinho, por isso cubro todo o processo: escrevo o código, projeto as regras, dirijo a arte e publico a build.",
+    "contact.text": "Aberto a vagas em tempo integral, contratos e colaborações.",
+    "contact.resume": "Currículo (PDF)",
+    "mc.note": "Não pode ser público porque usa assets de Minecraft. Sem relação com a Mojang nem com a Microsoft.",
+    "web.title": "Design e desenvolvimento web",
+    "web.text": "Projeto e programo sites como este que estão a ver: 3D com three.js, shaders, animação e sete idiomas.",
+    "sc.lede": "Interessa-lhes um efeito, um shader ou um sistema de algum jogo? Digam qual. Descompilo, extraio e reconstruo para que possa ser usado no vosso projeto. Estes são alguns que já reconstruí:",
+    "sc.hint.hover": "Passe o mouse sobre um bloco para ver de onde vem o efeito.",
+    "sc.hint.tap": "Toque num bloco para ver de onde vem o efeito.",
+    "sc.based": "Baseado em",
+    "sc.holo.name": "Holográfico",
+    "sc.holo.base": "A edição Holográfica de Balatro",
+    "sc.invisible.name": "Bloco invisível",
+    "sc.invisible.base": "Os blocos ocultos de Super Mario 3D World, como aparecem com uma pancada no chão",
+    "sc.liquid.name": "Água",
+    "sc.liquid.base": "Água real: refração, ondulação e uma cor que escurece com a espessura",
+    "sc.prophecy.name": "Painel da profecia",
+    "sc.prophecy.base": "Os painéis da profecia de Deltarune, capítulo 4",
+    "sc.jelly.name": "Gelatina",
+    "sc.jelly.base": "Gelatina: um corpo mole que treme quando se toca",
+    "sc.pixel.name": "Píxeis e contorno",
+    "sc.pixel.base": "O filtro de bordas de Pokémon X: baixa resolução e uma linha preta onde a profundidade salta",
+    "work.title": "Remoto ou presencial",
+    "work.remote.big": "Remoto",
+    "work.remote.lead": "Se a vaga for remota:",
+    "work.remote.1": "A partir do México, no horário de trabalho da empresa",
+    "work.remote.2": "Fins de semana e feriados incluídos, quando o projeto precisar",
+    "work.remote.3": "Um relatório de progresso todos os dias",
+    "work.onsite.big": "Presencial",
+    "work.onsite.text": "Também adoraria me mudar para uma vaga presencial (precisaria de visto de trabalho).",
+    "ports.title": "Plataformas e gamepads",
+    "ports.text": "Exporto builds para Windows, Linux, macOS e Android (APK) e adiciono suporte completo a gamepads, como em Blakjalatro e Table Night.",
+  };
+
+  const RU = {
+    "meta.title": "Хавьер Сандоваль, технический геймдизайнер",
+    "skip": "Перейти к содержимому",
+    "hand": "Мои игры",
+    "shots.prev": "Предыдущие скриншоты",
+    "shots.next": "Следующие скриншоты",
+    "lb.prev": "Предыдущий скриншот",
+    "lb.next": "Следующий скриншот",
+    "lb.close": "Закрыть",
+    "c.prev": "Предыдущая игра",
+    "c.next": "Следующая игра",
+    "tools": "Мои инструменты",
+    "badge": "BLAKJALATRO · УЖЕ В STEAM · ",
+    "tag.steam": "УЖЕ В STEAM · УЖЕ В STEAM · ",
+    "tag.soon": "СКОРО ВЫЙДЕТ · СКОРО ВЫЙДЕТ · ",
+    "tag.private": "ЗАКРЫТЫЙ ПРОЕКТ · ЗАКРЫТЫЙ ПРОЕКТ · ",
+    "nav.games": "Проекты",
+    "nav.craft": "Чем занимаюсь",
+    "nav.about": "Обо мне",
+    "nav.contact": "Контакты",
+    "hero.role": "Программист / Дизайнер",
+    "hero.role.sub": "(Технический дизайнер)",
+    "chip.video": "Видеомонтаж",
+    "chip.ai": "ИИ / LLM",
+    "video.title": "Видеомонтаж",
+    "video.text": "Все трейлеры моих игр в Steam я смонтировал сам: от записи геймплея до нарезки под музыку.",
+    "video.link": "Смотреть трейлер Blakjalatro",
+    "hero.lede": "Довожу игры от первой идеи до релиза в Steam: код, дизайн систем и режиссура.",
+    "hero.cta": "Мои проекты",
+    "games.title": "Личные проекты",
+    "games.sub": "Игры, которые я делаю сам: программирую, проектирую и руковожу.",
+    "steam": "Страница в Steam",
+    "more": "О проекте",
+    "tip.steam": "Открыть страницу в Steam",
+    "tip.private": "Закрытый проект: свяжитесь со мной, и я покажу его подробно",
+    "wishlist": "Добавить в список желаемого Steam",
+    "dev.status": "В разработке",
+    "bj.card": "Перевернуть карту",
+    "blak.status": "Уже в Steam",
+    "blak.desc": "Рогалик про блэкджек, в котором джокеры искажают правила стола. Начинался как прототип на Clickteam Fusion, а к релизу я переписал его на Godot.",
+    "spec.engine": "Движок",
+    "spec.engine.fwd": "Движок, рендер Forward+",
+    "spec.language": "Язык",
+    "spec.steam": "Достижения, облачные сохранения и геймпады",
+    "spec.ai": "ИИ-ведущий",
+    "spec.online": "Онлайн-игра",
+    "spec.models": "3D-модели, созданные скриптами",
+    "spec.physics": "Физика",
+    "spec.render": "Рендеринг",
+    "tn.status": "Скоро в Steam",
+    "tn.desc": "Настольная 3D-игра для компании друзей. Каждый пишет, что делает его персонаж, а ведущий решает, что произойдёт: друг, сама игра или LLM. Поле реагирует огнём, водой, обвалами и бурями.",
+    "tn.ai.title": "Ведущий на LLM",
+    "tn.ai.1": "Играет через типизированные инструменты, те же, что и у живого ведущего. Игра проверяет каждый вызов, а числа и смерти решают кубики, но не модель.",
+    "tn.ai.2": "Единый клиент для Anthropic, OpenAI, Groq, Gemini и OpenRouter с автоматической сменой модели, когда заканчивается квота.",
+    "tn.ai.3": "Двухуровневая модерация: модель помечает запрещённые действия, а фильтр на правилах ловит их даже без ИИ.",
+    "tn.ai.4": "Если модель ошибается или отказывается, судья на правилах продолжает ход.",
+    "ins.desc": "Психологический хоррор в одной спальне. Переживите пять ночей, доделывая на компьютере задания сессии, а днём гуляйте по карте района с магазинами и мини-играми.",
+    "mc.title": "Клон Minecraft",
+    "mc.desc": "Мой собственный воксельный движок-песочница на Rust и Bevy: процедурные миры, мобы с ИИ, жидкости, редстоун и мультиплеер по локальной сети с голосовым чатом.",
+    "fact.lines": "Строк на Rust",
+    "fact.tests": "Автотестов",
+    "fact.tests.value": "1 483",
+    "mario.status": "Фанатский проект",
+    "mario.desc": "Редактор уровней из элементов Super Mario 3D World: играбельный Марио, 3D-редактор трасс и локальный мультиплеер с короной для победителя. Движение, камера и анимации повторяют оригинал, состояние за состоянием.",
+    "fact.states": "Уже воссозданных состояний игрока",
+    "mario.note": "Некоммерческий фанатский проект, не связан с Nintendo. Его нельзя опубликовать, потому что он использует ассеты Nintendo.",
+    "private.text": "Всё, кроме Blakjalatro, пока закрыто. Если какая-то из этих игр вас заинтересует, я покажу её подробно на живой демонстрации или в закрытой сборке.",
+    "private.cta": "Запросить демо",
+    "craft.title": "Чем занимаюсь",
+    "craft.code.word": "Код",
+    "craft.code.text": "Движки, геймплей, сетевой код, инструменты и шейдеры. От воксельного движка на Rust до интеграции со Steam в Godot, а также скрипты, которые генерируют мои уровни, объекты и арт для магазина.",
+    "craft.design.word": "Дизайн",
+    "craft.design.text": "Правила, баланс, уровни и интерфейсы. Делаю прототипы, пока механика не станет интересной, а затем настраиваю её по числам.",
+    "craft.design.tools": "Системы, экономика, UI, дизайн уровней",
+    "craft.direction.word": "Режиссура",
+    "craft.direction.text": "Объём работ, арт-дирекшн и релиз. Решаю, какой будет каждая игра, держу её готовой к выпуску и довожу до страницы в Steam.",
+    "llm.title": "LLM в играх",
+    "llm.text": "ИИ, который соблюдает правила игры. Модель действует через типизированные инструменты, игра проверяет каждый вызов, а партия продолжается, даже если модель ошиблась. Я сделал это как ведущего Table Night.",
+    "llm.link": "Смотреть Table Night",
+    "re.title": "Реверс-инжиниринг",
+    "re.text": "Понравился шейдер, камера или движение в вышедшей игре? Я разберу их по декомпилированному коду, дизассемблеру и сгенерированным шейдерам и воссоздам для вашего движка.",
+    "re.tools": "Ghidra, декомпиляторы Java, UndertaleModTool",
+    "re.link": "Смотреть примеры",
+    "loc.title": "Локализация на испанский",
+    "loc.text": "Испанский мой родной язык. Я могу локализовать тексты и интерфейс вашей игры на любой его диалект, от мексиканского или нейтрального латиноамериканского до испанского Испании, с настроенной интернационализацией с первого дня.",
+    "about.title": "Обо мне",
+    "about.text": "Я Хавьер Сандоваль. Обычно делаю игры в одиночку, поэтому закрываю весь процесс: пишу код, придумываю правила, руковожу артом и выпускаю сборку.",
+    "contact.text": "Открыт для работы на полную ставку, контрактов и сотрудничества.",
+    "contact.resume": "Резюме (PDF)",
+    "mc.note": "Его нельзя опубликовать, потому что он использует ассеты Minecraft. Не связан с Mojang и Microsoft.",
+    "web.title": "Веб-дизайн и разработка",
+    "web.text": "Проектирую и программирую сайты вроде этого: 3D на three.js, шейдеры, анимация и семь языков.",
+    "sc.lede": "Заинтересовал эффект, шейдер или система из какой-нибудь игры? Скажите какой. Я декомпилирую его, извлеку и воссоздам так, чтобы он работал в вашем проекте. Вот несколько уже воссозданных:",
+    "sc.hint.hover": "Наведите курсор на блок, чтобы узнать, откуда его эффект.",
+    "sc.hint.tap": "Нажмите на блок, чтобы узнать, откуда его эффект.",
+    "sc.based": "Основано на",
+    "sc.holo.name": "Голографический",
+    "sc.holo.base": "Голографическое издание из Balatro",
+    "sc.invisible.name": "Невидимый блок",
+    "sc.invisible.base": "Скрытые блоки Super Mario 3D World, какими их открывает удар о землю",
+    "sc.liquid.name": "Вода",
+    "sc.liquid.base": "Настоящая вода: преломление, рябь и цвет, густеющий с толщиной",
+    "sc.prophecy.name": "Панель пророчества",
+    "sc.prophecy.base": "Панели пророчества из Deltarune, глава 4",
+    "sc.jelly.name": "Желе",
+    "sc.jelly.base": "Желе: мягкое тело, которое дрожит от прикосновения",
+    "sc.pixel.name": "Пиксели и контур",
+    "sc.pixel.base": "Фильтр контуров Pokémon X: низкое разрешение и чёрная линия там, где скачет глубина",
+    "work.title": "Удалённо или в офисе",
+    "work.remote.big": "Удалённо",
+    "work.remote.lead": "Если работа удалённая:",
+    "work.remote.1": "Из Мексики, по графику вашей команды",
+    "work.remote.2": "Выходные и праздники включены, когда это нужно проекту",
+    "work.remote.3": "Отчёт о прогрессе каждый день",
+    "work.onsite.big": "В офисе",
+    "work.onsite.text": "Также с радостью перееду ради работы в офисе (понадобится рабочая виза).",
+    "ports.title": "Платформы и геймпады",
+    "ports.text": "Собираю билды для Windows, Linux, macOS и Android (APK) и добавляю полную поддержку геймпадов, как в Blakjalatro и Table Night.",
+  };
+
+  const DICTS = { es: ES, zh: ZH, ja: JA, ko: KO, pt: PT, ru: RU };
+  const LANGS = [["en", "EN", "English"], ["es", "ES", "Español"], ["pt", "PT", "Português"], ["zh", "中", "中文"], ["ja", "日", "日本語"], ["ko", "한", "한국어"], ["ru", "RU", "Русский"]];
 
   const textNodes = [...document.querySelectorAll("[data-i18n]")];
   const altNodes = [...document.querySelectorAll("[data-i18n-alt]")];
@@ -3250,10 +3615,10 @@
   const BLOCKS = [
     { id: "invisible", name: "Invisible block", base: "Super Mario 3D World's hidden blocks, as a ground pound reveals them" },
     { id: "liquid", name: "Water", base: "Real water: refraction, ripples and a color that deepens with thickness" },
-    { id: "platinum", name: "Rainbow platinum", base: "Platinum under a thin film, like the colors on a soap bubble" },
+    { id: "prophecy", name: "Prophecy panel", base: "The prophecy panels of Deltarune, Chapter 4" },
     { id: "jelly", name: "Jelly", base: "Gelatin: a soft body that wobbles when you poke it" },
     { id: "holo", name: "Holographic", base: "Balatro's Holographic edition" },
-    { id: "classic", name: "Classic", base: "The ? blocks of Super Mario 3D World" },
+    { id: "pixel", name: "Pixels and outline", base: "Pok\u00e9mon X's edge filter: low resolution and a black line where the depth jumps" },
   ];
   const info = b => ({ name: tr(`sc.${b.id}.name`, b.name), base: tr(`sc.${b.id}.base`, b.base) });
 
@@ -3619,6 +3984,83 @@
       #include <colorspace_fragment>
     }`;
 
+  // Deltarune's prophecy panels (Chapter 4, obj_dw_church_prophecy's Draw): two seamless swirls scrolling against
+  // each other, the first over the panel with its edges fading to black, the second added three times in the
+  // prophecy blue everywhere but on the figure, here the ?. The swirls are redrawn by makeSwirl.
+  const PROPHECY_VERT = "varying vec3 vLocal; void main() { vLocal = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
+  const PROPHECY_FRAG = `
+    uniform sampler2D tSwirl; uniform float uSiner, uFigure;
+    varying vec3 vLocal;
+    void main() {
+      vec3 a = abs(vLocal);
+      vec2 st = a.y >= max(a.x, a.z) ? vLocal.xz : (a.x > a.z ? vec2(-vLocal.z * sign(vLocal.x), vLocal.y) : vec2(vLocal.x * sign(vLocal.z), vLocal.y));
+      vec2 p = floor(vec2(st.x + 0.5, 0.5 - st.y) * 150.0);
+      float s = ceil(uSiner / 2.0);
+      vec2 size = vec2(316.0, 238.0);
+      vec3 linecol = mix(vec3(0.545, 0.914, 0.937), vec3(0.090, 0.929, 1.0), 0.5 + sin(uSiner / 120.0) * 0.5);
+      vec3 col = texture2D(tSwirl, (p + s) / size).r * linecol;
+      vec2 d = min(p, 149.0 - p) / 60.0;
+      col *= clamp(d.x, 0.0, 1.0) * clamp(d.y, 0.0, 1.0);
+      if (uFigure < 0.5) {
+        float line = texture2D(tSwirl, (p - s) / size).g;
+        col += 3.0 * mix(vec3(0.06, 0.03, 0.27), vec3(0.85, 0.80, 0.95), line) * vec3(0.259, 0.816, 1.0);
+      }
+      gl_FragColor = vec4(pow(clamp(col, 0.0, 1.0), vec3(2.2)), 1.0);
+      #include <colorspace_fragment>
+    }`;
+
+  // the panels' two swirls, one in each channel: wavy lines along a mirrored tile, the soft one and the sharp one
+  function makeSwirl(THREE) {
+    const W = 316, H = 238, c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const g = c.getContext("2d"), img = g.createImageData(W, H), TAU = Math.PI * 2;
+    const band = (v, at, w) => Math.exp(-((v - at) * (v - at)) / (w * w));
+    const ridge = (x, power) => Math.pow(1 - Math.abs(Math.sin(Math.PI * x)), power);
+    for (let y = 0; y < H / 2; y++) for (let x = 0; x < W / 2; x++) {
+      const u = x / (W / 2), v = y / (H / 2);
+      const warp = 0.55 * Math.sin(TAU * (0.9 * u + 0.35 * v) + 0.6) + 0.3 * Math.sin(TAU * (2.1 * u - 0.8 * v) + 2.2) + 0.12 * Math.sin(TAU * (3.6 * u + 1.4 * v) + 4.1) + 0.03 * Math.sin(TAU * (8.7 * u - 3.1 * v) + 1.3);
+      const light = 0.3 + 0.75 * band(v, 1, 0.26) + 0.42 * band(v, 0.24, 0.13) + 0.2 * band(v, 0.62, 0.1);
+      const a = ridge(v * 3 + warp * 0.9, 3), b = ridge(v * 5.5 + warp * 1.3 + 0.3, 5), e = ridge(v * 9.5 - warp * 1.8 + 0.7, 9);
+      const soft = Math.min(1, (0.12 + 0.5 * a + 0.32 * b) * light);
+      const sharp = Math.min(1, (0.02 + 0.62 * b + 0.34 * e + 0.42 * a) * light * 1.15);
+      for (const [px, py] of [[x, y], [W - 1 - x, y], [x, H - 1 - y], [W - 1 - x, H - 1 - y]]) {
+        const i = (py * W + px) * 4;
+        img.data[i] = soft * 174; img.data[i + 1] = sharp * 255; img.data[i + 2] = 0; img.data[i + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.minFilter = t.magFilter = THREE.NearestFilter;
+    t.generateMipmaps = false;
+    return t;
+  }
+
+  // A block drawn small and shown without filtering, one of its pixels three of the page's, with a black line
+  // one of those pixels wide where the depth jumps. Only the nearer side of a jump gets it.
+  const PIXEL_FRAG = `
+    uniform sampler2D tColor; uniform highp sampler2D tDepth; uniform mat4 uInvProj; uniform vec2 uPixel; uniform float uJump;
+    varying vec2 vUv;
+    // one over the distance is linear across the screen on any flat surface: a face seen at a grazing angle gives no false line
+    float inverseDistance(vec2 uv) {
+      vec4 view = uInvProj * vec4(uv * 2.0 - 1.0, texture2D(tDepth, uv).r * 2.0 - 1.0, 1.0);
+      return -view.w / view.z;
+    }
+    bool isEdge(float center, float before, float after) {
+      return abs(before + after - 2.0 * center) / center > uJump && min(before, after) < center / (1.0 + uJump);
+    }
+    void main() {
+      vec2 uv = (floor(vUv / uPixel) + 0.5) * uPixel;
+      vec4 c = texture2D(tColor, uv);
+      if (c.a < 0.5) discard;
+      float center = inverseDistance(uv);
+      bool edge = isEdge(center, inverseDistance(uv - vec2(uPixel.x, 0.0)), inverseDistance(uv + vec2(uPixel.x, 0.0)))
+        || isEdge(center, inverseDistance(uv - vec2(0.0, uPixel.y)), inverseDistance(uv + vec2(0.0, uPixel.y)));
+      gl_FragColor = vec4(edge ? vec3(0.0030, 0.0024, 0.0030) : c.rgb, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`;
+
   // the case behind the blocks: the page's drifting checker, a soft light, and the blocks' shadows
   const BACK_FRAG = `
     uniform float uTime; uniform vec2 uHalf; uniform vec3 uSpots[6];
@@ -3657,10 +4099,11 @@
     const scene = new THREE.Scene();
     scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
     // layer 1: what the hidden block sees behind it (the case and the solid blocks)
-    const BEHIND = 1;
+    const BEHIND = 1, PIXEL = 2;
     const sun = new THREE.DirectionalLight(0xffffff, 1.6);
     sun.position.set(-3, 5, 6);
     sun.layers.enable(BEHIND);
+    sun.layers.enable(PIXEL);
     scene.add(sun);
     // a long lens from far away: the strip is very wide, and a wide angle would stretch the end blocks
     const cam = new THREE.PerspectiveCamera(9, 2, 1, 200);
@@ -3683,21 +4126,26 @@
 
     const geo = blockGeometry(THREE, RoundedBoxGeometry, mergeGeometries);
     const ripples = rippleNormals(THREE);
+    const swirl = makeSwirl(THREE), siner = { value: 0 };
     const glass = o => new THREE.MeshPhysicalMaterial(Object.assign({ transmission: 1, metalness: 0, roughness: 0.02, thickness: 0.9, ior: 1.5, specularIntensity: 1 }, o));
     const MATS = {
       invisible: () => new THREE.ShaderMaterial({ uniforms: hiddenU, vertexShader: HIDDEN_VERT, fragmentShader: HIDDEN_FRAG, toneMapped: false }),
       // thickness is in the block's units, the attenuation distance in the world's (the blocks are ~3 across)
       liquid: () => glass({ color: 0xcff7ff, ior: 1.33, thickness: 0.8, attenuationColor: new THREE.Color(0x2aa8e0), attenuationDistance: 3.5, normalMap: ripples, normalScale: new THREE.Vector2(0.45, 0.45) }),
-      platinum: () => new THREE.MeshPhysicalMaterial({ color: 0xe9e9f0, metalness: 1, roughness: 0.16, iridescence: 1, iridescenceIOR: 1.8, iridescenceThicknessRange: [220, 720], clearcoat: 0.6 }),
+      prophecy: () => {
+        const panel = figure => new THREE.ShaderMaterial({ vertexShader: PROPHECY_VERT, fragmentShader: PROPHECY_FRAG, toneMapped: false, uniforms: { tSwirl: { value: swirl }, uSiner: siner, uFigure: { value: figure } } });
+        const body = panel(0), mark = panel(1);
+        return [body, mark, mark];
+      },
       jelly: () => glass({ color: 0xffb3c8, roughness: 0.12, ior: 1.36, thickness: 0.9, attenuationColor: new THREE.Color(0xff3d78), attenuationDistance: 2.6, clearcoat: 1, clearcoatRoughness: 0.15 }),
       holo: () => new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0.45, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.1 }),
-      classic: () => [
+      pixel: () => [
         new THREE.MeshPhysicalMaterial({ color: 0xf4ae16, roughness: 0.42, clearcoat: 0.4 }),
         new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.35 }),
         new THREE.MeshPhysicalMaterial({ color: 0x8a4a06, roughness: 0.5 }),
       ],
     };
-    const SOLID = ["platinum", "holo", "classic"];
+    const SOLID = ["prophecy", "holo", "pixel"];
     const blocks = BLOCKS.map((b, i) => {
       const made = MATS[b.id]();
       const u = { uTime: time, uWob: { value: 0 } };
@@ -3705,12 +4153,25 @@
       if (b.id === "holo") holographic(made, u);
       const mesh = new THREE.Mesh(geo, Array.isArray(made) ? made : [made, made, made]);
       if (SOLID.includes(b.id)) mesh.layers.enable(BEHIND);
+      if (b.id === "pixel") mesh.layers.disable(0), mesh.layers.enable(PIXEL);
       const pivot = new THREE.Group();
       pivot.add(mesh);
       scene.add(pivot);
-      return { b, mesh, pivot, u, wob: 0, rest: b.id === "jelly" ? 0.22 : b.id === "liquid" ? 0.06 : 0, revealAt: Infinity, rot: i * 0.7, spin: 0.4 + (i % 3) * 0.13, phase: i * 0.9, bump: -9, spinAt: -9, home: new THREE.Vector3(), s: 1 };
+      return { b, mesh, pivot, u, wob: 0, rest: b.id === "jelly" ? 0.22 : b.id === "liquid" ? 0.06 : 0, shown: 0, goneAt: -9, goneFrom: 1, rot: i * 0.7, spin: 0.4 + (i % 3) * 0.13, phase: i * 0.9, bump: -9, spinAt: -9, home: new THREE.Vector3(), s: 1 };
     });
     const hidden = blocks.find(k => k.b.id === "invisible");
+
+    // 0.04 of the distance is 4 cm at a metre for something a metre across; this camera is 13 times further off
+    const pixelU = { tColor: { value: null }, tDepth: { value: null }, uInvProj: { value: cam.projectionMatrixInverse }, uPixel: { value: new THREE.Vector2(1, 1) }, uJump: { value: 0.003 } };
+    const pixelScene = new THREE.Scene(), pixelCam = new THREE.Camera();
+    const pixelQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+      uniforms: pixelU, depthTest: false, depthWrite: false,
+      vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+      fragmentShader: PIXEL_FRAG,
+    }));
+    pixelQuad.frustumCulled = false;
+    pixelScene.add(pixelQuad);
+    let pixelRT = null;
 
     const SPACING = 1.55;
     let width = 0;
@@ -3729,6 +4190,12 @@
       hiddenU.uRes.value.copy(buf);
       cam.aspect = w / h;
       cam.updateProjectionMatrix();
+      const pw = Math.max(2, Math.round(w / 3)), ph = Math.max(2, Math.round(h / 3));
+      if (pixelRT) pixelRT.dispose();
+      pixelRT = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: new THREE.DepthTexture(pw, ph) });
+      pixelU.tColor.value = pixelRT.texture;
+      pixelU.tDepth.value = pixelRT.depthTexture;
+      pixelU.uPixel.value.set(1 / pw, 1 / ph);
       const dist = cam.position.length(), tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
       const viewH = 2 * dist * tan, viewW = viewH * cam.aspect;
       const s = Math.min(viewW / (cols * SPACING), viewH / (rows * SPACING * 1.12));
@@ -3749,6 +4216,7 @@
 
     // pointing: a mouse shows the bubble on hover, a finger on tap; a click or tap also hits the block
     const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    ray.layers.enable(PIXEL);
     let hot = null;
     const pick = e => {
       const r = canvas.getBoundingClientRect();
@@ -3773,8 +4241,7 @@
       const k = pick(e), now = performance.now() / 1000;
       if (k) {
         k.spinAt = now; k.bump = now; k.wob = 1.4;
-        // the hidden block hides and a ground pound's 30 frames later shows itself again
-        if (k === hidden) k.revealAt = now + 0.5;
+        if (k === hidden) { k.goneAt = now; k.goneFrom = k.shown; }
       }
       if (e.pointerType !== "mouse") setHot(k === hot ? null : k);
     });
@@ -3789,6 +4256,7 @@
       last = now;
       time.value = t;
       ripples.offset.set(t * 0.05, t * 0.03);
+      siner.value = t * 30;
       blocks.forEach((k, i) => {
         const on = k === hot;
         k.wob += (k.rest - k.wob) * Math.min(1, dt * 1.6);
@@ -3810,10 +4278,16 @@
         const f = (cam.position.z - BACK_Z) / cam.position.z;
         spots[i].set(k.pivot.position.x * f, cam.position.y + (k.pivot.position.y - cam.position.y) * f, k.pivot.visible ? k.s * (1 - 0.25 * clamp01(drop)) : 0);
       });
-      // the hidden block comes into view over five frames (cEta 0 to 0.8, its highlight from black to white);
-      // under cEta 0.001 the game does not draw it, nor its shadow
-      if (seenAt !== null && hidden.revealAt === Infinity) hidden.revealAt = seenAt + 0.85;
-      const shown = clamp01((t - hidden.revealAt) / (5 / 60));
+      // the game the other way round: always in view, and a hit hides it over five frames (cEta 0.8 to 0, its
+      // highlight to black); then it comes back at the game's own pace, 0.06 of the way each 60th of a second.
+      // Under cEta 0.001 the game does not draw it, nor its shadow
+      if (seenAt !== null && t > seenAt + 0.85) {
+        const gone = (t - hidden.goneAt) / (5 / 60);
+        if (gone < 1) hidden.shown = hidden.goneFrom * (1 - gone);
+        else if (gone < 5) hidden.shown = 0;   // gone for 20 frames, as long as the game keeps it in view
+        else hidden.shown += (1 - hidden.shown) * (1 - Math.pow(0.94, dt * 60));
+      }
+      const shown = hidden.shown;
       hiddenU.uEta.value = 0.8 * shown;
       hiddenU.uLight.value = shown;
       hidden.mesh.visible = hiddenU.uEta.value >= 0.001;
@@ -3822,14 +4296,238 @@
       cam.layers.set(BEHIND);
       renderer.setRenderTarget(behindRT);
       renderer.render(scene, cam);
+      cam.layers.set(PIXEL);
+      renderer.setRenderTarget(pixelRT);
+      renderer.setClearAlpha(0);
+      renderer.render(scene, cam);
+      renderer.setClearAlpha(1);
       cam.layers.set(0);
       renderer.setRenderTarget(null);
       renderer.render(scene, cam);
+      renderer.autoClear = false;
+      renderer.render(pixelScene, pixelCam);
+      renderer.autoClear = true;
       if (hot) {
         top.set(hot.pivot.position.x, hot.pivot.position.y + 0.82 * hot.s, 0).project(cam);
         showBubble(hot.b, ((top.x + 1) / 2) * canvas.clientWidth, ((1 - top.y) / 2) * canvas.clientHeight);
       }
     }, () => { seenAt = performance.now() / 1000; });
+  }
+
+  // ---- Blakjalatro's black hole: every pixel's ray traced back through Schwarzschild geometry ----
+  // a = -1.5 h^2 p / |p|^5 draws the shadow, the photon ring and the disk's arc over and under it on its own.
+  const HOLE_FRAG = `
+    precision highp float;
+    #define PI 3.14159265359
+    #define TAU 6.28318530718
+    uniform sampler2D tDisk, tSparks, tNebula;
+    uniform vec3 uRo, uRight, uUp, uFwd;
+    uniform vec2 uRes;
+    uniform float uTan, uDiskPhase, uDiskFlow, uSkyRot, uClock;
+    varying vec2 vUv;
+    const float B_CRIT = 2.598076;
+    const int MAX_STEPS = 72;
+    const float influence = 34.0, disk_inner = 2.6, disk_outer = 13.5;
+    const float disk_gain = 1.3, disk_energy = 0.0, flare = 1.0, doppler = 1.0;
+
+    vec3 sky_color(vec3 d) {
+      float c = cos(uSkyRot), s = sin(uSkyRot);
+      vec3 r = vec3(c * d.x - s * d.z, d.y, s * d.x + c * d.z);
+      return textureLod(tNebula, vec2(atan(r.z, r.x) / TAU + 0.5, acos(clamp(r.y, -1.0, 1.0)) / PI), 0.0).rgb;
+    }
+    vec3 hash33(vec3 p) {
+      p = fract(p * vec3(0.1031, 0.1030, 0.0973));
+      p += dot(p, p.yxz + 33.33);
+      return fract((p.xxy + p.yxx) * p.zyx);
+    }
+    // the stars: points on the sky
+    vec3 stars(vec3 d, float scale, float density, float px) {
+      vec3 p = d * scale, id = floor(p);
+      vec3 h = hash33(id + 7.0);
+      if (h.x > density) return vec3(0.0);
+      vec3 c = (id + 0.5 + (hash33(id + 19.0) - 0.5) * 0.7) / scale;
+      vec3 q = d - normalize(c);
+      float size = px * mix(0.65, 1.25, h.y);
+      float tw = 0.75 + 0.25 * sin(uClock * mix(0.6, 2.2, h.z) + h.y * 40.0);
+      vec3 tint = mix(vec3(0.62, 0.74, 1.0), vec3(1.0, 0.84, 0.72), h.z);
+      return tint * exp(-dot(q, q) / (size * size)) * mix(0.35, 2.4, h.y * h.y) * tw;
+    }
+    // through the lens equation and not through the traced ray, or they stretch into streaks: beta = theta - thetaE^2 / theta
+    vec3 lensed_stars(vec3 d, float px) {
+      vec3 hd = normalize(-uRo);
+      float c = clamp(dot(d, hd), -1.0, 1.0), theta = max(acos(c), 0.0001);
+      float beta = theta - (2.0 / length(uRo)) / theta;
+      vec3 src = hd * cos(beta) + normalize(d - hd * c) * sin(beta);
+      return stars(src, 70.0, 0.2, px) + stars(src, 170.0, 0.14, px) * 0.5;
+    }
+    vec3 gas_ramp(float x) {
+      vec3 c = mix(vec3(0.95, 1.0, 1.0) * 2.0, vec3(0.30, 0.86, 1.0) * 1.25, smoothstep(0.0, 0.10, x));
+      c = mix(c, vec3(0.12, 0.34, 1.0) * 0.95, smoothstep(0.07, 0.32, x));
+      c = mix(c, vec3(0.52, 0.18, 1.0) * 0.85, smoothstep(0.26, 0.56, x));
+      c = mix(c, vec3(1.0, 0.22, 0.66) * 0.80, smoothstep(0.48, 0.92, x));
+      return c;
+    }
+    vec4 disk_shade(vec3 hit, vec3 vel, float rh, float lod) {
+      float ang = atan(hit.z, hit.x), lr = log(rh);
+      float x = clamp((rh - disk_inner) / (disk_outer - disk_inner), 0.0, 1.0);
+      vec2 uv_big = vec2(ang / TAU * 2.0 + lr * 0.28 - uDiskPhase * 0.26, lr * 0.50 - uDiskFlow * 0.08);
+      vec4 big = textureLod(tDisk, uv_big, lod);
+      vec2 uv_mid = vec2(ang / TAU * 3.0 + lr * 0.52 - uDiskPhase * 0.44, lr * 0.85 - uDiskFlow * 0.14);
+      uv_mid += (big.b - 0.5) * vec2(0.10, 0.05);
+      vec4 mid = textureLod(tDisk, uv_mid, lod);
+      vec2 uv_fine = vec2(ang / TAU * 5.0 + lr * 0.86 - uDiskPhase * 0.68, lr * 1.45 - uDiskFlow * 0.23);
+      uv_fine += (mid.r - 0.5) * vec2(0.06, 0.03);
+      vec4 fine = textureLod(tDisk, uv_fine, lod);
+      float fine_a = textureLod(tSparks, uv_fine, lod).r;
+      float strands = big.r * 0.46 + mid.g * 0.40 + fine.g * 0.30;
+      float gas = mix(0.10, 1.25, smoothstep(0.33 + 0.10 * (1.0 - disk_energy), 0.74, strands));
+      gas *= 0.22 + 1.15 * smoothstep(0.22, 0.78, big.b);
+      float sparks = smoothstep(0.73, 0.90, fine_a) * smoothstep(0.42, 0.7, big.g) * (0.35 + disk_energy);
+      float radial = smoothstep(0.0, 0.035, x) * pow(1.0 - x, 1.35);
+      float dens = radial * gas;
+      float alpha = 1.0 - exp(-dens * 3.2);
+      // Doppler: the side coming at the camera shines and turns blue, the other dims and reddens
+      vec3 vdir = normalize(vec3(-hit.z, 0.0, hit.x));
+      float beta = sqrt(0.5 / rh);
+      float g = sqrt(max(1.0 - beta * beta, 0.05)) / max(1.0 + beta * dot(vdir, normalize(vel)), 0.05);
+      float beam = min(pow(g, 2.2 * doppler), 2.2);
+      vec3 col = gas_ramp(x);
+      col = mix(col, vec3(0.70, 0.90, 1.0) * dot(col, vec3(0.33)) * 1.25, smoothstep(1.05, 1.5, g) * 0.75);
+      col = mix(col, vec3(1.0, 0.30, 0.55) * dot(col, vec3(0.33)) * 1.1, (1.0 - smoothstep(0.70, 0.98, g)) * 0.75);
+      vec3 emit = col * dens * beam * disk_gain * flare * (1.0 + 0.25 * disk_energy);
+      emit += mix(vec3(0.85, 0.95, 1.0), col, 0.4) * sparks * radial * beam * 1.1 * flare;
+      return vec4(emit, alpha);
+    }
+    vec3 toSRGB(vec3 c) { return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c)); }
+
+    void main() {
+      vec2 ndc = vUv * 2.0 - 1.0;
+      vec3 rd = normalize(uRight * ndc.x * uTan * uRes.x / uRes.y + uUp * ndc.y * uTan + uFwd);
+      vec3 ro = uRo, pos = ro, vel = rd;
+      float R = influence, travel = 0.0;
+      float px_angle = 2.0 * uTan / uRes.y;
+      vec3 col;
+      float rr = dot(pos, pos);
+      float b0 = dot(pos, vel), disc = b0 * b0 - (rr - R * R);
+      if (rr > R * R && (disc <= 0.0 || b0 > 0.0)) {
+        col = sky_color(rd) + lensed_stars(rd, px_angle);
+      } else {
+        if (rr > R * R) { float t0 = -b0 - sqrt(disc); pos += vel * t0; travel = t0; }
+        vec3 Lv = cross(pos, vel);
+        float h2 = dot(Lv, Lv), h = sqrt(h2);
+        float px_b = length(ro) * px_angle;
+        vec4 acc = vec4(0.0);
+        bool captured = false;
+        float r2 = dot(pos, pos), r = sqrt(r2);
+        vec3 a = -1.5 * h2 * pos / (r2 * r2 * r) * (1.0 - smoothstep(R * 0.55, R, r));
+        for (int i = 0; i < MAX_STEPS; i++) {
+          if (r < 1.0) { captured = true; break; }
+          if (r > R && dot(pos, vel) > 0.0) break;
+          float dt = r * mix(0.12, 0.42, smoothstep(3.0, 18.0, r));
+          vec3 vh = vel + a * dt * 0.5;
+          vec3 np = pos + vh * dt;
+          r2 = dot(np, np);
+          r = sqrt(r2);
+          a = -1.5 * h2 * np / (r2 * r2 * r) * (1.0 - smoothstep(R * 0.55, R, r));
+          vel = vh + a * dt * 0.5;
+          if (pos.y * np.y < 0.0 && acc.a < 0.985) {
+            vec3 hit = mix(pos, np, pos.y / (pos.y - np.y));
+            float rh = length(hit.xz);
+            if (rh > disk_inner && rh < disk_outer) {
+              float seen = travel * px_angle / max(abs(vel.y), 0.05);
+              float lod = clamp(log2(max(seen * 900.0 / rh, 1.0)), 0.0, 6.0);
+              vec4 d = disk_shade(hit, vel, rh, lod);
+              acc.rgb += (1.0 - acc.a) * d.rgb;
+              acc.a += (1.0 - acc.a) * d.a;
+            }
+          }
+          travel += dt;
+          pos = np;
+        }
+        if (!captured && h < B_CRIT && dot(ro, rd) < 0.0) captured = true;
+        vec3 back = vec3(0.0);
+        if (!captured) {
+          vec3 dir = normalize(vel);
+          back = sky_color(dir) + lensed_stars(rd, px_angle);
+        }
+        // the photon ring: thin, against the shadow, stronger on the side that comes
+        float over = h - B_CRIT;
+        float w_ring = max(0.018, px_b * 1.25);
+        float ring = exp(-(over * over) / (w_ring * w_ring));
+        float halo = exp(-max(over, 0.0) / 0.55) * smoothstep(-0.02, 0.02, over);
+        float glow = exp(-max(over, 0.0) / 3.6) * smoothstep(-0.05, 0.05, over);
+        float side = smoothstep(-1.0, 1.0, Lv.y / max(h, 0.001));
+        vec3 rim = mix(vec3(0.60, 0.72, 1.0), vec3(0.80, 0.98, 1.0), side);
+        float side_gain = mix(0.45, 1.35, side) * flare * disk_gain * 0.75;
+        vec3 light = rim * (ring * 2.2 + halo * 0.20) * side_gain;
+        light += mix(vec3(0.16, 0.30, 0.95), rim, 0.15) * glow * 0.05 * side_gain;
+        col = acc.rgb + (back + light) * (1.0 - acc.a);
+      }
+      // the game's last touch: veil and vignette
+      col = mix(col, vec3(0.012, 0.006, 0.035), 0.22);
+      float vd = length(vUv - 0.5) * 2.0;
+      col *= 1.0 - clamp(smoothstep(0.2, 1.3, vd) * 0.8, 0.0, 1.0);
+      gl_FragColor = vec4(toSRGB(clamp(col, 0.0, 1.0)), 1.0);
+    }`;
+
+  async function buildHole() {
+    const THREE = await import("three");
+    if (!window.BH_TEX) await new Promise((ok, fail) => { const s = document.createElement("script"); s.src = "assets/blakjalatro/blackhole.js"; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+    const box = section.querySelector(".bh");
+    const canvas = box.querySelector("canvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
+    if (!renderer.capabilities.isWebGL2) throw new Error("the black hole needs WebGL 2");
+    const loader = new THREE.TextureLoader();
+    const [disk, sparks, nebula] = await Promise.all([window.BH_TEX.disk, window.BH_TEX.sparks, window.BH_TEX.nebula].map(u => loader.loadAsync(u)));
+    for (const t of [disk, sparks]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.flipY = false; t.needsUpdate = true; }
+    nebula.wrapS = nebula.wrapT = THREE.RepeatWrapping;
+    nebula.colorSpace = THREE.SRGBColorSpace;
+    nebula.minFilter = THREE.LinearFilter;
+    nebula.generateMipmaps = false;
+    nebula.flipY = false;
+    nebula.needsUpdate = true;
+    const u = {
+      tDisk: { value: disk }, tSparks: { value: sparks }, tNebula: { value: nebula },
+      uRo: { value: new THREE.Vector3() }, uRight: { value: new THREE.Vector3() }, uUp: { value: new THREE.Vector3() }, uFwd: { value: new THREE.Vector3() },
+      uRes: { value: new THREE.Vector2(1, 1) }, uTan: { value: Math.tan(THREE.MathUtils.degToRad(21)) },
+      uDiskPhase: { value: 0 }, uDiskFlow: { value: 0 }, uSkyRot: { value: 0 }, uClock: { value: 0 },
+    };
+    const scene = new THREE.Scene(), cam = new THREE.Camera();
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+      uniforms: u, depthTest: false, depthWrite: false, fragmentShader: HOLE_FRAG,
+      vertexShader: "varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    }));
+    quad.frustumCulled = false;
+    scene.add(quad);
+
+    let size = "";
+    const DIST = 14.5, TO_RAD = Math.PI / 180, TAU = Math.PI * 2, DRIFT = 2.6, PERIOD = 90;
+    const pos = new THREE.Vector3(), f = new THREE.Vector3(), r = new THREE.Vector3(), up = new THREE.Vector3(), WORLD_UP = new THREE.Vector3(0, 1, 0);
+    whileVisible(box, now => {
+      const b = canvas.getBoundingClientRect();
+      const scale = Math.min(window.devicePixelRatio || 1, 1.5, 640 / Math.max(b.height, 1));
+      const W = Math.max(2, Math.round(b.width * scale)), H = Math.max(2, Math.round(b.height * scale));
+      if (`${W}x${H}` !== size) { size = `${W}x${H}`; renderer.setPixelRatio(1); renderer.setSize(W, H, false); u.uRes.value.set(W, H); }
+      const t = now / 1000;
+      // the same slow sway of the camera as in the game
+      const az = (4 + DRIFT * Math.sin((t * TAU) / PERIOD)) * TO_RAD;
+      const el = (7.5 + DRIFT * 0.35 * Math.sin((t * TAU) / (PERIOD * 0.73) + 1.3)) * TO_RAD;
+      const roll = (-4 + 1.1 * Math.sin((t * TAU) / (PERIOD * 1.31) + 0.4)) * TO_RAD;
+      pos.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(DIST);
+      f.copy(pos).normalize().negate();
+      r.crossVectors(f, WORLD_UP).normalize();
+      up.crossVectors(r, f);
+      const c = Math.cos(roll), s = Math.sin(roll);
+      u.uRo.value.copy(pos);
+      u.uFwd.value.copy(f);
+      u.uRight.value.copy(r).multiplyScalar(c).addScaledVector(up, -s);
+      u.uUp.value.copy(r).multiplyScalar(s).addScaledVector(up, c);
+      u.uDiskPhase.value = t * 0.35 * 1.15;
+      u.uDiskFlow.value = t * (0.25 + 0.35 * 0.75);
+      u.uSkyRot.value = t * 0.0015;
+      u.uClock.value = t;
+      renderer.render(scene, cam);
+    }, () => {});
   }
 
   const near = (el, build, fail) => {
@@ -3841,6 +4539,7 @@
     io.observe(el);
   };
   near(section.querySelector(".sc-title"), buildWater, () => section.querySelector(".sc-title").classList.remove("has-3d"));
+  near(section.querySelector(".bh"), buildHole, () => section.querySelector(".bh").remove());
   near(stage, buildBlocks, () => { section.classList.add("no-3d"); list.classList.remove("sr-only"); });
 </script>
 </body>
