@@ -794,7 +794,7 @@
   .engine-copy p:last-child { color: var(--ink-2); max-width: 60ch; font-size: clamp(1rem, 1.3vw, 1.125rem); }
 
   .special { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 16px; }
-  @media (min-width: 900px) { .special { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .cell--llm { grid-row: span 3; } }
+  @media (min-width: 900px) { .special { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .cell--llm { grid-row: span 2; } }
   .cell { border-radius: 12px 40px 12px 40px; padding: clamp(24px, 3vw, 40px); background: var(--surface); display: grid; gap: 14px; align-content: start; }
   .cell h3 { font-family: "Anybody", "Unbounded", sans-serif; font-weight: 780; font-variation-settings: "wdth" 108; letter-spacing: -0.01em; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.05; }
   .cell p { max-width: 52ch; }
@@ -803,7 +803,7 @@
   .cell-foot { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .cell-foot img { width: clamp(140px, 16vw, 200px); height: auto; }
   .cell--loc { background: color-mix(in srgb, var(--yellow) 16%, var(--surface)); }
-  .cell--video, .cell--web { justify-items: start; }
+  .cell--web { justify-items: start; }
   .cell .btn-sm { justify-self: start; }
   .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
@@ -1187,8 +1187,7 @@
           <li style="--k:0"><svg aria-hidden="true"><use href="#ph-code"/></svg><span data-i18n="chip.code">Programming</span></li>
           <li style="--k:1"><svg aria-hidden="true"><use href="#ph-pen"/></svg><span data-i18n="craft.design.word">Design</span></li>
           <li style="--k:2"><svg aria-hidden="true"><use href="#ph-slate"/></svg><span data-i18n="craft.direction.word">Direction</span></li>
-          <li style="--k:3"><svg aria-hidden="true"><use href="#ph-film"/></svg><span data-i18n="chip.video">Video editing</span></li>
-          <li style="--k:4"><svg aria-hidden="true"><use href="#ph-cube"/></svg><span data-i18n="chip.model">Hard-surface 3D modeling</span></li>
+          <li style="--k:3"><svg aria-hidden="true"><use href="#ph-cube"/></svg><span data-i18n="chip.model">Hard-surface 3D modeling</span></li>
         </ul>
         <p class="hero-lede" data-i18n="hero.lede">I take games from first idea to Steam release: code, systems design and direction.</p>
         <div class="hero-ctas">
@@ -1511,7 +1510,7 @@
             <div class="spec" style="--c:#6ab0ff; --k:3"><dt data-i18n="spec.render">Rendering</dt><dd><svg aria-hidden="true"><use href="#i-webgpu"/></svg><span>wgpu</span></dd></div>
           </dl>
           <dl class="facts facts--2 facts--small" data-reveal style="--d:4">
-            <div><dt data-i18n="fact.consoles">Consoles that run ROMs inside the world</dt><dd>NES + DS</dd></div>
+            <div><dt data-i18n="fact.consoles">Built-in emulator cores</dt><dd>NES + DS</dd></div>
             <div><dt data-i18n="fact.video">Video playback in the in-game cinema</dt><dd>H.264</dd></div>
           </dl>
           <p class="world-note" data-i18n="mc.note" data-reveal style="--d:4">It can't be made public because it uses Minecraft's assets. Not affiliated with Mojang or Microsoft.</p>
@@ -1736,17 +1735,12 @@
         <h3 data-i18n="loc.title">Spanish localization</h3>
         <p data-i18n="loc.text">Spanish is my first language. I can localize your game's text and UI into any Spanish dialect, from Mexican or neutral Latin American to Spain's, with i18n set up from day one.</p>
       </div>
-      <div class="cell cell--video" data-reveal style="--d:3">
-        <h3 data-i18n="video.title">Video editing</h3>
-        <p data-i18n="video.text">I edited every trailer of my games on Steam, from capturing the gameplay to cutting it to the music.</p>
-        <a class="btn btn-sm" href="https://www.youtube.com/watch?v=YY0RGUSbzAU" target="_blank" rel="noopener"><span data-i18n="video.link">Watch the Blakjalatro trailer</span></a>
-      </div>
-      <div class="cell cell--web" data-reveal style="--d:4">
+      <div class="cell cell--web" data-reveal style="--d:3">
         <h3 data-i18n="web.title">Web design and development</h3>
         <p data-i18n="web.text">I design and code websites like the one you're looking at: 3D with three.js, shaders, animation and seven languages.</p>
         <p class="craft-tools">HTML, CSS, JavaScript, three.js, GLSL</p>
       </div>
-      <div class="cell cell--ports" data-reveal style="--d:5">
+      <div class="cell cell--ports" data-reveal style="--d:4">
         <h3 data-i18n="ports.title">Platforms and controllers</h3>
         <p data-i18n="ports.text">I export builds for Windows, Linux, macOS and Android (APK), and add full controller support, like in Blakjalatro and Table Night.</p>
         <p class="craft-tools">Windows, Linux, macOS, Android, Steam Input</p>
@@ -1784,7 +1778,7 @@
             <li data-i18n="hire.solo.1">Code, design and direction from one person</li>
             <li data-i18n="hire.solo.own">The source code and every game file asset</li>
             <li data-i18n="hire.solo.2">A progress update every day</li>
-            <li data-i18n="hire.solo.3">Trailers, Spanish localization and controller support when you need them</li>
+            <li data-i18n="hire.solo.3">Spanish localization and controller support when you need them</li>
           </ul>
         </article>
       </li>
@@ -1949,12 +1943,8 @@
     "nav.contact": "Contacto",
     "hero.role": "Programador / Diseñador",
     "hero.role.sub": "(Diseñador técnico)",
-    "chip.video": "Edición de video",
     "chip.model": "Modelado 3D inorgánico",
     "chip.code": "Programación",
-    "video.title": "Edición de video",
-    "video.text": "Edité todos los tráileres de mis juegos en Steam, desde grabar el gameplay hasta cortarlo al ritmo de la música.",
-    "video.link": "Ver el tráiler de Blakjalatro",
     "hero.lede": "Llevo juegos de la primera idea hasta su lanzamiento en Steam: código, diseño de sistemas y dirección.",
     "hero.cta": "Ver mis proyectos",
     "games.title": "Proyectos personales",
@@ -1989,7 +1979,7 @@
     "ins.desc": "Terror psicológico en un solo cuarto. Sobrevive cinco noches mientras terminas la tarea de la semana de finales en tu compu, y pasa cada día en un mapa del barrio con tiendas y minijuegos.",
     "mc.title": "Clon de Minecraft",
     "mc.desc": "Mi propio motor sandbox de vóxeles, escrito en Rust sobre Bevy: mundos procedurales, mobs con IA, fluidos, redstone y multijugador en LAN con chat de voz.",
-    "fact.consoles": "Consolas que corren ROMs dentro del mundo",
+    "fact.consoles": "Núcleos de emulador integrados",
     "fact.video": "Video en el cine dentro del juego",
     "mario.status": "Proyecto de fan",
     "mario.desc": "Un creador de niveles con las piezas de Super Mario 3D World: Mario jugable, editor de cursos en 3D y multijugador local con corona para el ganador. El movimiento, la cámara y las animaciones calcan al original, estado por estado.",
@@ -2064,7 +2054,7 @@
     "hire.solo.1": "Código, diseño y dirección en una sola persona",
     "hire.solo.own": "El código fuente y todos los archivos del juego",
     "hire.solo.2": "Un reporte de avance cada día",
-    "hire.solo.3": "Tráileres, localización al español y soporte para mandos cuando los necesiten",
+    "hire.solo.3": "Localización al español y soporte para mandos cuando los necesiten",
     "hire.team.name": "Equipo en línea",
     "hire.team.lead": "Me sumo a su equipo en línea y trabajo junto a su gente.",
     "hire.team.1": "Un compañero dentro de su pipeline, sus herramientas y sus juntas",
@@ -2117,12 +2107,8 @@
     "nav.contact": "联系",
     "hero.role": "程序员 / 设计师",
     "hero.role.sub": "（技术设计师）",
-    "chip.video": "视频剪辑",
     "chip.model": "硬表面 3D 建模",
     "chip.code": "编程",
-    "video.title": "视频剪辑",
-    "video.text": "我在 Steam 上所有游戏的预告片都是我自己剪辑的，从录制游戏画面到配合音乐剪辑。",
-    "video.link": "观看 Blakjalatro 预告片",
     "hero.lede": "我把游戏从最初的想法一路做到 Steam 发售：编程、系统设计和项目指导。",
     "hero.cta": "查看我的项目",
     "games.title": "个人项目",
@@ -2157,7 +2143,7 @@
     "ins.desc": "发生在一个房间里的心理恐怖游戏。在期末周熬过五个夜晚、用电脑赶完作业，白天则在街区地图上逛商店、玩小游戏。",
     "mc.title": "Minecraft 克隆",
     "mc.desc": "我自己的体素沙盒引擎，用 Rust 基于 Bevy 编写：程序化生成的世界、带 AI 的生物、流体、红石，以及带语音聊天的局域网多人游戏。",
-    "fact.consoles": "可在世界中运行 ROM 的主机",
+    "fact.consoles": "内置模拟器核心",
     "fact.video": "游戏内影院的视频播放",
     "mario.status": "粉丝项目",
     "mario.desc": "用《超级马力欧 3D 世界》的素材做成的关卡制作器：可操作的马力欧、3D 关卡编辑器，以及为胜者戴上王冠的本地多人模式。移动、镜头和动画逐个状态还原原作。",
@@ -2232,7 +2218,7 @@
     "hire.solo.1": "一个人包办编程、设计和指导",
     "hire.solo.own": "源代码和所有游戏文件",
     "hire.solo.2": "每天发送进度报告",
-    "hire.solo.3": "需要时还可以做预告片、西班牙语本地化和手柄支持",
+    "hire.solo.3": "需要时还可以做西班牙语本地化和手柄支持",
     "hire.team.name": "远程团队",
     "hire.team.lead": "我在线加入你的团队，和你的同事一起开发。",
     "hire.team.1": "一位融入你们流程、工具和会议的队友",
@@ -2285,12 +2271,8 @@
     "nav.contact": "連絡先",
     "hero.role": "プログラマー / デザイナー",
     "hero.role.sub": "（テクニカルデザイナー）",
-    "chip.video": "動画編集",
     "chip.model": "ハードサーフェス3Dモデリング",
     "chip.code": "プログラミング",
-    "video.title": "動画編集",
-    "video.text": "Steamに出した自作ゲームの予告編はすべて自分で編集しました。ゲームプレイの録画から、音楽に合わせたカットまで。",
-    "video.link": "Blakjalatroの予告編を見る",
     "hero.lede": "アイデアの段階からSteamでの発売まで、プログラミング、システムデザイン、ディレクションを一貫して手がけます。",
     "hero.cta": "プロジェクトを見る",
     "games.title": "個人プロジェクト",
@@ -2325,7 +2307,7 @@
     "ins.desc": "一つの部屋を舞台にしたサイコホラー。期末試験の週に、パソコンで課題を仕上げながら五つの夜を生き延び、昼は近所のマップでお店やミニゲームを巡ります。",
     "mc.title": "Minecraft​クローン",   // the zero-width space is where the title may break
     "mc.desc": "RustとBevyで書いた自作のボクセルサンドボックスエンジン：プロシージャル生成の世界、AIを持つモブ、流体、レッドストーン、ボイスチャット付きのLANマルチプレイ。",
-    "fact.consoles": "世界の中でROMが動くゲーム機",
+    "fact.consoles": "内蔵エミュレーターコア",
     "fact.video": "ゲーム内の映画館で動画を再生",
     "mario.status": "ファンプロジェクト",
     "mario.desc": "『スーパーマリオ 3Dワールド』の素材で作ったレベルメーカー：操作できるマリオ、3Dコースエディター、勝者に王冠が乗るローカルマルチプレイ。移動、カメラ、アニメーションを状態ごとに原作どおり再現しています。",
@@ -2400,7 +2382,7 @@
     "hire.solo.1": "プログラム、デザイン、ディレクションをひとりで担当",
     "hire.solo.own": "ソースコードとゲームの全ファイル",
     "hire.solo.2": "毎日進捗を報告",
-    "hire.solo.3": "必要に応じて予告編、スペイン語ローカライズ、コントローラー対応も",
+    "hire.solo.3": "必要に応じてスペイン語ローカライズ、コントローラー対応も",
     "hire.team.name": "リモートチーム",
     "hire.team.lead": "オンラインでチームに加わり、メンバーと一緒に開発します。",
     "hire.team.1": "御社のパイプライン、ツール、会議に入るチームメイト",
@@ -2453,12 +2435,8 @@
     "nav.contact": "연락처",
     "hero.role": "프로그래머 / 디자이너",
     "hero.role.sub": "(테크니컬 디자이너)",
-    "chip.video": "영상 편집",
     "chip.model": "하드 서피스 3D 모델링",
     "chip.code": "프로그래밍",
-    "video.title": "영상 편집",
-    "video.text": "Steam에 출시한 제 게임의 트레일러는 게임플레이 녹화부터 음악에 맞춘 편집까지 모두 직접 작업했습니다.",
-    "video.link": "Blakjalatro 트레일러 보기",
     "hero.lede": "아이디어 단계부터 Steam 출시까지 게임을 완성합니다. 코드, 시스템 디자인, 디렉션을 맡습니다.",
     "hero.cta": "프로젝트 보기",
     "games.title": "개인 프로젝트",
@@ -2493,7 +2471,7 @@
     "ins.desc": "침실 하나에서 벌어지는 심리 공포 게임입니다. 기말고사 주간의 과제를 PC로 끝내며 다섯 밤을 버티고, 낮에는 상점과 미니게임이 있는 동네 지도에서 하루를 보냅니다.",
     "mc.title": "마인크래프트 클론",
     "mc.desc": "Bevy 기반으로 Rust로 작성한 저만의 복셀 샌드박스 엔진입니다. 절차적 월드, AI를 갖춘 몹, 유체, 레드스톤, 음성 채팅이 되는 LAN 멀티플레이를 지원합니다.",
-    "fact.consoles": "월드 안에서 ROM이 돌아가는 콘솔",
+    "fact.consoles": "내장 에뮬레이터 코어",
     "fact.video": "게임 속 영화관의 영상 재생",
     "mario.status": "팬 프로젝트",
     "mario.desc": "Super Mario 3D World의 요소로 만든 레벨 제작 게임입니다. 플레이 가능한 마리오, 3D 코스 에디터, 승자에게 왕관을 주는 로컬 멀티플레이를 갖췄습니다. 이동, 카메라, 애니메이션은 상태 하나하나까지 원작과 맞췄습니다.",
@@ -2568,7 +2546,7 @@
     "hire.solo.1": "코드, 디자인, 디렉션을 한 사람이 담당",
     "hire.solo.own": "소스 코드와 모든 게임 파일",
     "hire.solo.2": "매일 진행 상황 보고",
-    "hire.solo.3": "필요하면 트레일러, 스페인어 현지화, 컨트롤러 지원까지",
+    "hire.solo.3": "필요하면 스페인어 현지화, 컨트롤러 지원까지",
     "hire.team.name": "원격 팀",
     "hire.team.lead": "온라인으로 팀에 합류해 팀원들과 함께 개발합니다.",
     "hire.team.1": "귀사의 파이프라인, 도구, 회의에 참여하는 팀원",
@@ -2621,12 +2599,8 @@
     "nav.contact": "Contato",
     "hero.role": "Programador / Designer",
     "hero.role.sub": "(Designer técnico)",
-    "chip.video": "Edição de vídeo",
     "chip.model": "Modelagem 3D inorgânica",
     "chip.code": "Programação",
-    "video.title": "Edição de vídeo",
-    "video.text": "Editei todos os trailers dos meus jogos na Steam, da gravação do gameplay ao corte no ritmo da música.",
-    "video.link": "Ver o trailer de Blakjalatro",
     "hero.lede": "Levo jogos da primeira ideia ao lançamento na Steam: código, design de sistemas e direção.",
     "hero.cta": "Ver os meus projetos",
     "games.title": "Projetos pessoais",
@@ -2661,7 +2635,7 @@
     "ins.desc": "Terror psicológico num único quarto. Sobreviva a cinco noites enquanto termina os trabalhos da semana de provas no PC e passe cada dia num mapa do bairro com lojas e minijogos.",
     "mc.title": "Clone de Minecraft",
     "mc.desc": "O meu próprio motor sandbox de voxels, escrito em Rust sobre Bevy: mundos procedurais, mobs com IA, fluidos, redstone e multijogador em LAN com chat de voz.",
-    "fact.consoles": "Consoles que rodam ROMs dentro do mundo",
+    "fact.consoles": "Núcleos de emulador integrados",
     "fact.video": "Vídeo no cinema dentro do jogo",
     "mario.status": "Projeto de fã",
     "mario.desc": "Um criador de níveis com as peças de Super Mario 3D World: Mario jogável, editor de fases em 3D e multijogador local com coroa para o vencedor. Movimento, câmera e animações seguem o original, estado por estado.",
@@ -2736,7 +2710,7 @@
     "hire.solo.1": "Código, design e direção em uma só pessoa",
     "hire.solo.own": "O código-fonte e todos os arquivos do jogo",
     "hire.solo.2": "Um relatório de progresso todos os dias",
-    "hire.solo.3": "Trailers, localização para espanhol e suporte a gamepads quando precisarem",
+    "hire.solo.3": "Localização para espanhol e suporte a gamepads quando precisarem",
     "hire.team.name": "Equipe remota",
     "hire.team.lead": "Entro na sua equipe online e trabalho ao lado do seu pessoal.",
     "hire.team.1": "Um colega dentro do seu pipeline, das suas ferramentas e das suas reuniões",
@@ -2789,12 +2763,8 @@
     "nav.contact": "Контакты",
     "hero.role": "Программист / Дизайнер",
     "hero.role.sub": "(Технический дизайнер)",
-    "chip.video": "Видеомонтаж",
     "chip.model": "Hard-surface 3D-моделирование",
     "chip.code": "Программирование",
-    "video.title": "Видеомонтаж",
-    "video.text": "Все трейлеры моих игр в Steam я смонтировал сам: от записи геймплея до нарезки под музыку.",
-    "video.link": "Смотреть трейлер Blakjalatro",
     "hero.lede": "Довожу игры от первой идеи до релиза в Steam: код, дизайн систем и режиссура.",
     "hero.cta": "Мои проекты",
     "games.title": "Личные проекты",
@@ -2829,7 +2799,7 @@
     "ins.desc": "Психологический хоррор в одной спальне. Переживите пять ночей, доделывая на компьютере задания сессии, а днём гуляйте по карте района с магазинами и мини-играми.",
     "mc.title": "Клон Minecraft",
     "mc.desc": "Мой собственный воксельный движок-песочница на Rust и Bevy: процедурные миры, мобы с ИИ, жидкости, редстоун и мультиплеер по локальной сети с голосовым чатом.",
-    "fact.consoles": "Консоли, которые запускают ROM прямо в мире",
+    "fact.consoles": "Встроенные ядра эмуляторов",
     "fact.video": "Видео в кинотеатре внутри игры",
     "mario.status": "Фанатский проект",
     "mario.desc": "Редактор уровней из элементов Super Mario 3D World: играбельный Марио, 3D-редактор трасс и локальный мультиплеер с короной для победителя. Движение, камера и анимации повторяют оригинал, состояние за состоянием.",
@@ -2904,7 +2874,7 @@
     "hire.solo.1": "Код, дизайн и руководство в одном человеке",
     "hire.solo.own": "Исходный код и все файлы игры",
     "hire.solo.2": "Отчёт о прогрессе каждый день",
-    "hire.solo.3": "Трейлеры, испанская локализация и поддержка геймпадов, когда они нужны",
+    "hire.solo.3": "Испанская локализация и поддержка геймпадов, когда они нужны",
     "hire.team.name": "Удалённая команда",
     "hire.team.lead": "Я присоединяюсь к вашей команде онлайн и работаю вместе с вашими людьми.",
     "hire.team.1": "Коллега внутри вашего пайплайна, инструментов и созвонов",
