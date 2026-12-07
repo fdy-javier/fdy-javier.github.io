@@ -20,6 +20,19 @@
   var found = "en";
   for (var i = 0; i < langs.length; i++) { var m = /^(es|pt|zh|ja|ko|ru)(-|_|$)/i.exec(langs[i]); if (m) { found = m[1].toLowerCase(); break; } }
   document.documentElement.lang = saved || found;
+  // Picked for the visitor (no choice of theirs this session): say which language the browser gave, or that it
+  // is not one of the page's, so English. The loading screen shows the line, then a note by the language button
+  if (!saved) {
+    var base = String(langs[0] || "en").split(/[-_]/)[0].toLowerCase();
+    var detected = found !== "en" ? found : base;
+    var name = detected;
+    try { name = new Intl.DisplayNames([found], { type: "language" }).of(detected) || detected; } catch (e) {}
+    var AUTO = { en: "Detected from your browser: {l}", es: "Detectado en tu navegador: {l}", pt: "Detectado no seu navegador: {l}",
+                 zh: "根据你的浏览器检测到：{l}", ja: "ブラウザから検出：{l}", ko: "브라우저에서 감지됨: {l}", ru: "Определено по браузеру: {l}" };
+    var clamped = detected !== found;
+    var line = clamped ? "{l} detected. The page isn't in {l} yet, so it's in English." : AUTO[found];
+    window.langAuto = { detected: detected, clamped: clamped, text: line.split("{l}").join(name) };
+  }
   // The loading curtain (.boot, first thing in the body) covers the page until its first screen is ready:
   // the main script lifts it, the name's 3D says when it is built, and it never stays down past 8 s
   var boot = window.pageBoot = { began: Date.now() };
@@ -143,27 +156,34 @@
   body::before { position: fixed; --checker-filter: invert(1); opacity: calc(var(--page-checker) * .035); }
   @keyframes checker-drift { to { transform: translate(384px, 384px); } }
 
-  /* The loading curtain: the page's own colour, so a quick load shows nothing at all; the band of arrows
-     (the ones that drag the name in) only turns up when the load is taking a moment */
+  /* The loading curtain: the page's own colour, so a quick load shows nothing at all; the wheel and the
+     language line only turn up when the load is taking a moment */
   .boot { display: none; }
   .booting .boot {
-    position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: var(--bg);
+    position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 20px; background: var(--bg);
     transition: opacity .32s var(--ease), visibility 0s .32s;
   }
   .booting.is-open .boot { opacity: 0; visibility: hidden; pointer-events: none; }
-  .boot-band {
-    width: 144px; height: 24px; overflow: hidden; opacity: 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 28%, #000 72%, transparent);
-    animation: boot-in .4s var(--ease-out) .25s forwards;
-    transition: translate .5s var(--ease-out);
+  /* the wheel: a yellow arc that fades into its tail, on a dim ring */
+  .boot-wheel {
+    position: relative; width: 44px; height: 44px; border-radius: 50%; opacity: 0;
+    background: conic-gradient(from 0deg, transparent 0 12%, rgb(255 210 0 / .12) 30%, var(--yellow) 100%);
+    -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+    mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4.5px));
+    box-shadow: inset 0 0 0 5px rgb(255 255 255 / .06);
+    animation: boot-in .4s var(--ease-out) .25s forwards, boot-spin .75s linear infinite;
+    transition: scale .5s var(--ease-out);
   }
-  .boot-band svg { display: block; max-width: none; animation: boot-run .48s linear infinite; }
-  /* opening: the band slides off as it fades with the curtain; if it had not shown yet, it never does */
-  .is-open .boot-band { translate: 56px 0; animation-play-state: paused; }
-  @media (min-width: 768px) { .boot-band { scale: 1.25; } }
+  .boot-lang {
+    max-width: min(320px, calc(100vw - 48px)); margin: 0; text-align: center; opacity: 0;
+    font: 600 .875rem/1.4 "Hanken Grotesk", "Microsoft YaHei", "Yu Gothic UI", "Malgun Gothic", sans-serif; color: var(--ink-2);
+    animation: boot-in .4s var(--ease-out) .25s forwards;
+  }
+  .boot-lang:empty { display: none; }
+  /* opening: the wheel shrinks as it fades with the curtain; if it had not shown yet, it never does */
+  .is-open .boot-wheel { scale: .6; }
   @keyframes boot-in { to { opacity: 1; } }
-  @keyframes boot-run { from { transform: translateX(-28.8px); } to { transform: translateX(0); } }
+  @keyframes boot-spin { to { rotate: 360deg; } }
 
   .skip {
     position: absolute; left: 16px; top: -60px; z-index: 40;
@@ -193,6 +213,20 @@
   }
   .lang-list button:hover, .lang-list button:focus-visible { background: color-mix(in srgb, var(--yellow) 16%, transparent); transform: translateX(3px); outline: none; }
   .lang-list button[aria-current="true"] { color: var(--yellow); }
+  .lang-menu.is-auto #lang-toggle::before {
+    content: "AUTO"; position: absolute; left: 50%; bottom: -8px; translate: -50% 0; padding: 1px 5px; border-radius: 999px;
+    background: var(--yellow); color: var(--btn-ink); font: 800 .5625rem/1.35 "Hanken Grotesk", sans-serif; letter-spacing: .06em; pointer-events: none;
+  }
+  .lang-head { padding: 6px 12px 10px; margin-bottom: 6px; border-bottom: 1px solid var(--line); font-size: .8125rem; line-height: 1.4; color: var(--ink-2); }
+  .lang-note {
+    position: absolute; right: 0; top: calc(100% + 16px); z-index: 39; width: max-content; max-width: min(280px, calc(100vw - 32px)); margin: 0;
+    padding: 10px 14px; border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 1.5px var(--yellow), 0 18px 36px -14px rgb(0 0 0 / .7);
+    font: 600 .875rem/1.4 "Hanken Grotesk", "Microsoft YaHei", "Yu Gothic UI", "Malgun Gothic", sans-serif; color: var(--ink);
+    transform-origin: top right; transform: scale(.9) translateY(-6px); opacity: 0; visibility: hidden; pointer-events: none;
+    transition: transform .32s var(--ease-back), opacity .2s var(--ease), visibility 0s .32s;
+  }
+  .lang-note::before { content: ""; position: absolute; right: 15px; top: -5px; width: 10px; height: 10px; background: var(--surface); box-shadow: -1.5px -1.5px 0 var(--yellow); rotate: 45deg; }
+  .lang-note.is-shown { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
   .lang-code { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line-strong); font-size: .78rem; font-weight: 800; }
   .lang-list button[aria-current="true"] .lang-code { background: var(--yellow); color: var(--btn-ink); box-shadow: none; }
 
@@ -1091,21 +1125,10 @@
 </head>
 <body>
 <div class="boot" aria-hidden="true">
-  <div class="boot-band">
-    <svg width="201.6" height="24" viewBox="0 0 201.6 24">
-      <defs>
-        <linearGradient id="boot-a" gradientUnits="userSpaceOnUse" x1="0" x2="12.67" gradientTransform="skewX(40.36)"><stop offset="0" stop-color="#ffed73"/><stop offset="1" stop-color="#e0a100"/></linearGradient>
-        <linearGradient id="boot-b" gradientUnits="userSpaceOnUse" x1="0" x2="12.67" gradientTransform="translate(20.4) skewX(-40.36)"><stop offset="0" stop-color="#ffed73"/><stop offset="1" stop-color="#e0a100"/></linearGradient>
-        <g id="boot-chev">
-          <path d="M0 0L10.2 12L0 24H12.67L22.87 12L12.67 0Z" fill="#f0c73a"/>
-          <path d="M0 0L10.2 12H22.87L12.67 0Z" fill="url(#boot-a)"/>
-          <path d="M10.2 12L0 24H12.67L22.87 12Z" fill="url(#boot-b)"/>
-        </g>
-      </defs>
-      <use href="#boot-chev"/><use href="#boot-chev" x="28.8"/><use href="#boot-chev" x="57.6"/><use href="#boot-chev" x="86.4"/><use href="#boot-chev" x="115.2"/><use href="#boot-chev" x="144"/><use href="#boot-chev" x="172.8"/>
-    </svg>
-  </div>
+  <div class="boot-wheel"></div>
+  <p class="boot-lang"></p>
 </div>
+<script>if (window.langAuto) document.querySelector(".boot-lang").textContent = window.langAuto.text;</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="burst" viewBox="-1.1 -1.1 2.2 2.2"><path id="burst-path" fill="#ffd200" stroke="#15171b" stroke-width=".07" stroke-linejoin="round"/></symbol>
@@ -2942,11 +2965,32 @@
     if (!b) return;
     setLang(b.dataset.lang);
     try { sessionStorage.setItem("lang", b.dataset.lang); } catch (err) {}
+    langMenu.classList.remove("is-auto");
+    const head = langList.querySelector(".lang-head");
+    if (head) head.remove();
     openMenu(false);
   });
   document.addEventListener("click", e => { if (!langMenu.contains(e.target)) openMenu(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") openMenu(false); });
   setLang(DICTS[root.lang] ? root.lang : "en");
+  // Chosen from the browser (the head script says what it found): AUTO under the button until the visitor picks,
+  // the same line atop the menu, and a note beside the button for a few seconds once the page opens
+  if (window.langAuto) {
+    const auto = window.langAuto;
+    langMenu.classList.add("is-auto");
+    langList.insertAdjacentHTML("afterbegin", '<li class="lang-head"></li>');
+    langList.querySelector(".lang-head").textContent = auto.text;
+    const note = document.createElement("p");
+    note.className = "lang-note";
+    note.setAttribute("role", "status");
+    note.textContent = auto.text;
+    langMenu.append(note);
+    const hide = () => note.classList.remove("is-shown");
+    const opened = (window.pageBoot && window.pageBoot.opened) || Promise.resolve();
+    opened.then(() => setTimeout(() => { note.classList.add("is-shown"); setTimeout(hide, 5200); }, 450));
+    langBtn.addEventListener("click", hide);
+    window.addEventListener("scroll", () => { if (scrollY > 200) hide(); }, { passive: true });
+  }
 
   // Quick answers: my hour (Zapopan, America/Mexico_City) told in the visitor's own time zone and format.
   (function () {
