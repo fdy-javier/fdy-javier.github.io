@@ -546,6 +546,16 @@
   .fv-out { width: 22px; height: 22px; fill: var(--ink-3); transition: fill .2s, translate .4s var(--ease-back); }
   .full-vid:hover .fv-out { fill: var(--yellow); translate: 3px -3px; }
   @media (max-width: 480px) { .full-vid { grid-template-columns: 120px minmax(0, 1fr); } .fv-out { display: none; } .fv-play { scale: .8; } }
+  /* Called by a link (the CV's video buttons, ?watch=<game>): the page glides to the game's full video and
+     rings it in yellow, with three pulses going out from it, the play button lit as if pointed at */
+  .is-called { animation: called 1.15s var(--ease-out) 3 forwards; }
+  .full-vid.is-called { translate: 0 -4px; }
+  .full-vid.is-called .fv-play { scale: 1.1; }
+  .full-vid.is-called .fv-play::after { opacity: 1; scale: 1; }
+  @keyframes called {
+    0% { box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 3px var(--yellow), 0 0 0 0 rgb(255 210 0 / .6); }
+    100% { box-shadow: inset 0 0 0 1px var(--line-strong), 0 0 0 3px var(--yellow), 0 0 0 22px rgb(255 210 0 / 0); }
+  }
   .shots-wrap { position: relative; --per: 3; }
   .shots-wrap--2 { --per: 2; }
   .shots {
@@ -1719,7 +1729,7 @@
       <div class="cell" data-reveal style="--d:1">
         <h3 data-i18n="re.title">Reverse engineering</h3>
         <p data-i18n="re.text">Love how a shader, camera or movement system feels in a shipped game? I take it apart through decompiled code, disassembly and its generated shaders, then rebuild it for your engine.</p>
-        <p class="craft-tools" data-i18n="re.tools">Ghidra, Java decompilers, UndertaleModTool</p>
+        <p class="craft-tools" data-i18n="re.tools">I can work with Ghidra, CUE4Parse, Switch Toolbox, SPICA, GDRE Tools, Java decompilers and more.</p>
         <a class="btn btn-sm" href="#showcase"><span data-i18n="re.link">See examples</span></a>
       </div>
       <div class="cell cell--loc" data-reveal style="--d:2">
@@ -2000,7 +2010,7 @@
     "llm.link": "Ver Table Night",
     "re.title": "Ingeniería inversa",
     "re.text": "¿Les gusta cómo se siente un shader, una cámara o un movimiento de un juego publicado? Lo desarmo con código descompilado, desensamblado y sus shaders generados, y lo reconstruyo para su motor.",
-    "re.tools": "Ghidra, descompiladores de Java, UndertaleModTool",
+    "re.tools": "Puedo usar Ghidra, CUE4Parse, Switch Toolbox, SPICA, GDRE Tools, descompiladores de Java y más.",
     "loc.title": "Localización al español",
     "loc.text": "El español es mi lengua materna. Puedo localizar los textos y la UI de su juego a cualquier dialecto del español, del mexicano o el neutro latinoamericano al de España, con la internacionalización lista desde el primer día.",
     "about.title": "Sobre mí",
@@ -2168,7 +2178,7 @@
     "llm.link": "查看 Table Night",
     "re.title": "逆向工程",
     "re.text": "喜欢某款已发售游戏里的着色器、镜头或移动手感？我会通过反编译代码、反汇编和它生成的着色器把它拆解，再为你的引擎重建。",
-    "re.tools": "Ghidra、Java 反编译器、UndertaleModTool",
+    "re.tools": "我会用 Ghidra、CUE4Parse、Switch Toolbox、SPICA、GDRE Tools、Java 反编译器等工具。",
     "loc.title": "西班牙语本地化",
     "loc.text": "西班牙语是我的母语。我可以把你游戏的文本和 UI 本地化为任何一种西班牙语方言，从墨西哥、拉美通用到西班牙本土，并从第一天起就做好国际化。",
     "about.title": "关于我",
@@ -2336,7 +2346,7 @@
     "llm.link": "Table Nightを見る",
     "re.title": "リバースエンジニアリング",
     "re.text": "発売済みのゲームのシェーダー、カメラ、動きの手触りが気に入りましたか？逆コンパイルしたコード、逆アセンブル、生成されたシェーダーから分解し、あなたのエンジン向けに作り直します。",
-    "re.tools": "Ghidra、Java逆コンパイラ、UndertaleModTool",
+    "re.tools": "Ghidra、CUE4Parse、Switch Toolbox、SPICA、GDRE Tools、Java逆コンパイラなどを使えます。",
     "loc.title": "スペイン語ローカライズ",
     "loc.text": "スペイン語は私の母語です。ゲームのテキストとUIを、メキシコや中南米共通からスペイン本国まで、あらゆるスペイン語の方言にローカライズできます。国際化も初日から整えます。",
     "about.title": "自己紹介",
@@ -2504,7 +2514,7 @@
     "llm.link": "Table Night 보기",
     "re.title": "리버스 엔지니어링",
     "re.text": "출시된 게임의 셰이더, 카메라, 이동감이 마음에 드시나요? 디컴파일한 코드, 디스어셈블리, 생성된 셰이더로 분석해 귀사의 엔진에 맞게 다시 만듭니다.",
-    "re.tools": "Ghidra, Java 디컴파일러, UndertaleModTool",
+    "re.tools": "Ghidra, CUE4Parse, Switch Toolbox, SPICA, GDRE Tools, Java 디컴파일러 등을 다룰 수 있습니다.",
     "re.link": "예시 보기",
     "loc.title": "스페인어 현지화",
     "loc.text": "스페인어가 모국어입니다. 게임의 텍스트와 UI를 멕시코식, 중립 라틴아메리카식, 스페인식 등 어떤 스페인어 방언으로든 현지화할 수 있으며, 첫날부터 i18n을 구성합니다.",
@@ -2672,7 +2682,7 @@
     "llm.link": "Ver Table Night",
     "re.title": "Engenharia reversa",
     "re.text": "Gostam de como um shader, uma câmera ou um movimento funciona num jogo publicado? Desmonto-o com código descompilado, desassemblagem e os seus shaders gerados, e reconstruo-o para o vosso motor.",
-    "re.tools": "Ghidra, descompiladores de Java, UndertaleModTool",
+    "re.tools": "Sei usar Ghidra, CUE4Parse, Switch Toolbox, SPICA, GDRE Tools, descompiladores de Java e mais.",
     "re.link": "Ver exemplos",
     "loc.title": "Localização para espanhol",
     "loc.text": "O espanhol é a minha língua materna. Posso localizar os textos e a UI do jogo para qualquer dialeto do espanhol, do mexicano ou neutro latino-americano ao de Espanha, com a internacionalização pronta desde o primeiro dia.",
@@ -2840,7 +2850,7 @@
     "llm.link": "Смотреть Table Night",
     "re.title": "Реверс-инжиниринг",
     "re.text": "Понравился шейдер, камера или движение в вышедшей игре? Я разберу их по декомпилированному коду, дизассемблеру и сгенерированным шейдерам и воссоздам для вашего движка.",
-    "re.tools": "Ghidra, декомпиляторы Java, UndertaleModTool",
+    "re.tools": "Работаю с Ghidra, CUE4Parse, Switch Toolbox, SPICA, GDRE Tools, декомпиляторами Java и не только.",
     "re.link": "Смотреть примеры",
     "loc.title": "Локализация на испанский",
     "loc.text": "Испанский мой родной язык. Я могу локализовать тексты и интерфейс вашей игры на любой его диалект, от мексиканского или нейтрального латиноамериканского до испанского Испании, с настроенной интернационализацией с первого дня.",
@@ -3695,8 +3705,29 @@
     let lenis = null;
     const loop = t => { if (lenis) lenis.raf(t); update(); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
+    // ?watch=<game id>: glide to that game's full video (or its clips, if it has no video yet) and call it out
+    const callFromLink = () => {
+      const id = new URLSearchParams(location.search).get("watch");
+      const game = id && /^[a-z0-9-]+$/.test(id) ? document.getElementById(id) : null;
+      const target = game && (game.querySelector(".full-vid") || game.querySelector(".screen"));
+      if (!target) return;
+      // the address goes back to plain, so reloading or sharing it opens the page as usual
+      history.replaceState(null, "", location.pathname + location.hash);
+      const call = () => {
+        target.classList.add("is-called");
+        if (target.matches("a")) target.focus({ preventScroll: true });
+        const off = () => { target.classList.remove("is-called"); window.removeEventListener("wheel", off); window.removeEventListener("touchmove", off); };
+        setTimeout(() => { window.addEventListener("wheel", off, { once: true, passive: true }); window.addEventListener("touchmove", off, { once: true, passive: true }); }, 1200);
+      };
+      setTimeout(() => {
+        const r = target.getBoundingClientRect();
+        const offset = -Math.max(80, (innerHeight - r.height) / 2);
+        if (lenis) lenis.scrollTo(target, { offset, duration: 2.2, onComplete: call });
+        else { scrollTo({ top: scrollY + r.top + offset, behavior: "smooth" }); setTimeout(call, 1200); }
+      }, 700);
+    };
     window.addEventListener("load", () => {
-      if (!window.Lenis) return;
+      if (!window.Lenis) { callFromLink(); return; }
       lenis = new window.Lenis({ duration: 1.3, easing: t => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)), smoothWheel: true });
       // Grabbing the page's scrollbar, or pressing a scroll key, in the middle of a glide ends the glide:
       // left running, it kept pulling the page back to where it was going until it finished
@@ -3715,6 +3746,7 @@
         e.preventDefault();
         lenis.scrollTo(a.getAttribute("href") === "#top" ? 0 : target, { offset: -66, duration: 1.4 });
       });
+      callFromLink();
     });
   })();
 })();
