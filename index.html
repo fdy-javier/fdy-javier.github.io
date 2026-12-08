@@ -3714,7 +3714,10 @@
     requestAnimationFrame(loop);
     // ?watch=<game id>: glide to that game's full video (or its clips, if it has no video yet) and call it out
     const callFromLink = () => {
-      const id = new URLSearchParams(location.search).get("watch");
+      // other names for a game: the alternative CV hides Mario Maker 3D's name, so its links say ??? instead of the id
+      const ALIASES = { "???": "mario-maker", "mario-maker-3d": "mario-maker" };
+      const asked = new URLSearchParams(location.search).get("watch");
+      const id = ALIASES[asked] || asked;
       const game = id && /^[a-z0-9-]+$/.test(id) ? document.getElementById(id) : null;
       const target = game && (game.querySelector(".full-vid") || game.querySelector(".screen"));
       if (!target) return;
