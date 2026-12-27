@@ -1228,14 +1228,14 @@
 
       <div class="carousel" role="region" aria-roledescription="carousel" aria-label="My games" data-i18n-label="hand">
         <div class="c-stage">
-          <a class="c-card" href="#mario-maker" data-name="Mario Maker 3D" style="--w:#1f5fb8">
-            <span class="card-face"><span class="card-ph display">Mario Maker 3D</span><img src="assets/mario/card.webp" alt="Mario Maker 3D" onerror="this.remove()"></span>
+          <a class="c-card" href="#blakjalatro" data-name="Blakjalatro" style="--w:var(--w-blak)">
+            <span class="card-face"><span class="card-ph display">Blakjalatro</span><img src="assets/blakjalatro/card.webp" alt="Blakjalatro" onerror="this.remove()"></span>
           </a>
           <a class="c-card" href="#table-night" data-name="Table Night" style="--w:var(--w-tn)">
             <span class="card-face"><span class="card-ph display">Table Night</span><img src="assets/table-night/card.webp" alt="Table Night" onerror="this.remove()"></span>
           </a>
-          <a class="c-card" href="#blakjalatro" data-name="Blakjalatro" style="--w:var(--w-blak)">
-            <span class="card-face"><span class="card-ph display">Blakjalatro</span><img src="assets/blakjalatro/card.webp" alt="Blakjalatro" onerror="this.remove()"></span>
+          <a class="c-card" href="#mario-maker" data-name="Mario Maker 3D" style="--w:#1f5fb8">
+            <span class="card-face"><span class="card-ph display">Mario Maker 3D</span><img src="assets/mario/card.webp" alt="Mario Maker 3D" onerror="this.remove()"></span>
           </a>
           <a class="c-card" href="#minecraft-clone" data-name="Minecraft clone" data-i18n-name="mc.title" style="--w:var(--w-mc)">
             <span class="card-face"><span class="card-ph display" data-i18n="mc.title">Minecraft clone</span><img src="assets/minecraft-clone/card.webp" alt="Minecraft clone" onerror="this.remove()"></span>
@@ -1253,7 +1253,7 @@
         </a>
         <div class="c-ui">
           <button class="icon-btn c-prev" type="button" aria-label="Previous game" data-i18n-label="c.prev"><svg aria-hidden="true"><use href="#ph-left"/></svg></button>
-          <a class="c-name display" href="#mario-maker">Mario Maker 3D</a>
+          <a class="c-name display" href="#blakjalatro">Blakjalatro</a>
           <button class="icon-btn c-next" type="button" aria-label="Next game" data-i18n-label="c.next"><svg aria-hidden="true"><use href="#ph-right"/></svg></button>
         </div>
       </div>
@@ -1281,71 +1281,79 @@
       <p class="games-sub" data-i18n="games.sub" data-reveal style="--d:1">Games I make on my own, in my free time.</p>
     </div>
 
-    <!-- Mario Maker 3D -->
-    <article class="world checker" id="mario-maker" style="--w:var(--w-mario); --checker-alpha:.16">
-      <canvas class="mm-confetti" aria-hidden="true"></canvas>
+    <!-- Blakjalatro -->
+    <article class="world world--blak" id="blakjalatro">
       <div class="wrap world-grid">
         <div class="world-copy">
-          <div class="mm-logo" data-reveal="left" role="img" aria-label="Mario Maker 3D">
-            <canvas class="mm-canvas" aria-hidden="true"></canvas>
-            <h3 class="mm-fallback">Mario Maker 3D</h3>
+          <div class="bj-logo" data-reveal="left">
+            <h3 class="bj-title" aria-label="Blakjalatro">
+              <span class="bj-glow" aria-hidden="true">BLAKJ  LATRO</span>
+              <span class="bj-back" aria-hidden="true">BLAKJ  LATRO</span>
+              <span class="bj-front" aria-hidden="true">BLAKJ  LATRO</span>
+            </h3>
+            <button class="bj-card" type="button" aria-label="Flip the card" data-i18n-label="bj.card">
+              <span class="bj-card-inner">
+                <img src="assets/blakjalatro/ace.png" alt="" draggable="false">
+                <img src="assets/blakjalatro/back.png" alt="" draggable="false">
+              </span>
+            </button>
           </div>
-          <p class="status" data-i18n="mario.status" data-reveal style="--d:1">Fan project</p>
-          <p class="world-desc" data-i18n="mario.desc" data-reveal style="--d:2">A level maker built with the pieces of Super Mario 3D World: playable Mario, a 3D course editor and local multiplayer with a crown for the winner. Movement, camera and animation match the original, state by state.</p>
+          <p class="status status--live" data-i18n="blak.status" data-reveal style="--d:1">Out now on Steam</p>
+          <p class="world-desc" data-i18n="blak.desc" data-reveal style="--d:2">A blackjack roguelike where jokers bend the rules of the table. It started as a Clickteam Fusion prototype, and I rebuilt it in Godot for release.</p>
           <dl class="specs" data-reveal style="--d:3">
-            <div class="spec" style="--c:#5ea9e2; --k:0"><dt data-i18n="spec.engine">Engine</dt><dd><svg aria-hidden="true"><use href="#i-godot"/></svg><span>Godot .NET</span></dd></div>
-            <div class="spec" style="--c:#a98bff; --k:1"><dt data-i18n="spec.language">Language</dt><dd><svg aria-hidden="true"><use href="#i-dotnet"/></svg><span>C#</span></dd></div>
+            <div class="spec" style="--c:#5ea9e2; --k:0"><dt data-i18n="spec.engine">Engine</dt><dd><svg aria-hidden="true"><use href="#i-godot"/></svg><span>Godot 4</span></dd></div>
+            <div class="spec" style="--c:#a9d3f2; --k:1"><dt data-i18n="spec.language">Language</dt><dd><span>GDScript</span></dd></div>
+            <div class="spec" style="--c:#c7d5e0; --k:2"><dt data-i18n="spec.steam">Achievements, cloud saves and controllers</dt><dd><svg aria-hidden="true"><use href="#i-steam"/></svg><span>Steamworks</span></dd></div>
           </dl>
-          <dl class="facts facts--2 facts--small" data-reveal style="--d:3">
-            <div><dt data-i18n="fact.states">Player states matched so far</dt><dd>58/96</dd></div>
-          </dl>
-          <p class="world-note" data-i18n="mario.note" data-reveal style="--d:4">Non-commercial fan project, not affiliated with Nintendo. It can't be made public because it uses Nintendo's assets.</p>
-          <div class="world-actions" data-reveal style="--d:5">
-            <a class="btn btn-primary btn-lg magnetic" href="#contact">
+          <div class="world-actions" data-reveal style="--d:4">
+            <a class="btn btn-primary btn-lg magnetic" href="https://store.steampowered.com/app/4104890/" target="_blank" rel="noopener">
               <span class="btn-burst" aria-hidden="true"><svg><use href="#burst"/></svg></span>
               <span class="btn-shine" aria-hidden="true"></span>
               <span data-i18n="more">About the project</span>
-              <span class="btn-tip" data-i18n="tip.private">Private project: contact me and I'll show it to you in depth</span>
-              <span class="btn-ico" aria-hidden="true"><svg><use href="#ph-chat"/></svg></span>
+              <span class="btn-tip" data-i18n="tip.steam">See the Steam page</span>
+              <span class="btn-ico" aria-hidden="true"><svg><use href="#ph-out"/></svg></span>
             </a>
           </div>
         </div>
         <div class="world-media">
-          <span class="tag-badge tag-badge--private" data-reveal="pop" aria-label="Private Project">
+          <a class="tag-badge tag-badge--steam" data-reveal="pop" href="https://store.steampowered.com/app/4104890/" target="_blank" rel="noopener" aria-label="Steam Release">
             <span class="tb-inner">
-              <svg class="sb-ring" viewBox="0 0 120 120" aria-hidden="true"><text><textPath href="#sb-circle" textLength="272" lengthAdjust="spacing" data-i18n="tag.private">PRIVATE PROJECT · PRIVATE PROJECT · </textPath></text></svg>
-              <span class="sb-core" aria-hidden="true"><svg><use href="#ph-lock"/></svg></span>
+              <svg class="sb-ring" viewBox="0 0 120 120" aria-hidden="true"><text><textPath href="#sb-circle" textLength="272" lengthAdjust="spacing" data-i18n="tag.steam">STEAM RELEASE · STEAM RELEASE · </textPath></text></svg>
+              <span class="sb-core" aria-hidden="true"><svg><use href="#i-steam"/></svg></span>
             </span>
-          </span>
-          <figure class="screen checker checker--light" data-video data-reveal="right" style="--w-media: #1f5fb8">
-            <img src="assets/mario/screen.jpg" alt="Mario Maker 3D" onerror="this.remove()">
-            <video muted playsinline preload="none" aria-label="Mario Maker 3D gameplay" data-loops="assets/mario/loop-1.mp4 assets/mario/loop-2.mp4"><source src="assets/mario/loop-1.mp4" type="video/mp4"></video>
+          </a>
+          <figure class="screen" data-video data-reveal="right">
+            <img src="assets/blakjalatro/screen.jpg" alt="Blakjalatro" onerror="this.remove()">
+            <video muted playsinline preload="none" aria-label="Blakjalatro gameplay" data-loops="assets/blakjalatro/loop-1.mp4 assets/blakjalatro/loop-2.mp4"><source src="assets/blakjalatro/loop-1.mp4" type="video/mp4"></video>
           </figure>
-          <a class="full-vid" data-reveal href="https://www.youtube.com/watch?v=cJBoiGfuoHI" target="_blank" rel="noopener">
-            <span class="fv-thumb"><img src="https://i.ytimg.com/vi/cJBoiGfuoHI/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/cJBoiGfuoHI/hqdefault.jpg'"><span class="fv-play" aria-hidden="true"></span><span class="fv-dur">7:18</span></span>
+          <a class="full-vid" data-reveal href="https://www.youtube.com/watch?v=HepTb-QJRHs" target="_blank" rel="noopener">
+            <span class="fv-thumb"><img src="https://i.ytimg.com/vi/HepTb-QJRHs/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HepTb-QJRHs/hqdefault.jpg'"><span class="fv-play" aria-hidden="true"></span><span class="fv-dur">4:25</span></span>
             <span class="fv-text">
               <span class="fv-kicker"><svg aria-hidden="true"><use href="#ph-youtube"/></svg>YouTube</span>
               <span class="fv-title" data-i18n="watch">Watch the full video</span>
-              <span class="fv-sub"><span data-i18n="fv.sub">Full showcase</span>, 7:18</span>
+              <span class="fv-sub"><span data-i18n="fv.sub">Full showcase</span>, 4:25</span>
             </span>
             <svg class="fv-out" aria-hidden="true"><use href="#ph-out"/></svg>
           </a>
-          <div class="shots-wrap shots-wrap--2">
+          <div class="shots-wrap">
             <button class="icon-btn shots-nav shots-prev" type="button" aria-label="Previous screenshots" data-i18n-label="shots.prev"><svg aria-hidden="true"><use href="#ph-left"/></svg></button>
             <div class="shots">
-              <div class="shot" data-reveal="deal" style="--d:0"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/mario/shot-1.jpg"><img data-shot="assets/mario/shot-1.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot" data-reveal="deal" style="--d:1"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/mario/shot-2.jpg"><img data-shot="assets/mario/shot-2.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot" data-reveal="deal" style="--d:2"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/mario/shot-3.jpg"><img data-shot="assets/mario/shot-3.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-4.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-5.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-6.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-7.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-8.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-9.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-10.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-11.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-12.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-13.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot" data-reveal="deal" style="--d:0"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/blakjalatro/shot-1.jpg"><img data-shot="assets/blakjalatro/shot-1.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot" data-reveal="deal" style="--d:1"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/blakjalatro/shot-2.jpg"><img data-shot="assets/blakjalatro/shot-2.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot" data-reveal="deal" style="--d:2"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/blakjalatro/shot-3.jpg"><img data-shot="assets/blakjalatro/shot-3.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-4.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-5.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-6.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-7.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-8.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-9.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-10.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-11.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-12.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-13.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-14.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-15.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-16.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
             </div>
             <button class="icon-btn shots-nav shots-next" type="button" aria-label="Next screenshots" data-i18n-label="shots.next"><svg aria-hidden="true"><use href="#ph-right"/></svg></button>
           </div>
@@ -1435,79 +1443,71 @@
       </div>
     </article>
 
-    <!-- Blakjalatro -->
-    <article class="world world--blak" id="blakjalatro">
+    <!-- Mario Maker 3D -->
+    <article class="world checker" id="mario-maker" style="--w:var(--w-mario); --checker-alpha:.16">
+      <canvas class="mm-confetti" aria-hidden="true"></canvas>
       <div class="wrap world-grid">
         <div class="world-copy">
-          <div class="bj-logo" data-reveal="left">
-            <h3 class="bj-title" aria-label="Blakjalatro">
-              <span class="bj-glow" aria-hidden="true">BLAKJ  LATRO</span>
-              <span class="bj-back" aria-hidden="true">BLAKJ  LATRO</span>
-              <span class="bj-front" aria-hidden="true">BLAKJ  LATRO</span>
-            </h3>
-            <button class="bj-card" type="button" aria-label="Flip the card" data-i18n-label="bj.card">
-              <span class="bj-card-inner">
-                <img src="assets/blakjalatro/ace.png" alt="" draggable="false">
-                <img src="assets/blakjalatro/back.png" alt="" draggable="false">
-              </span>
-            </button>
+          <div class="mm-logo" data-reveal="left" role="img" aria-label="Mario Maker 3D">
+            <canvas class="mm-canvas" aria-hidden="true"></canvas>
+            <h3 class="mm-fallback">Mario Maker 3D</h3>
           </div>
-          <p class="status status--live" data-i18n="blak.status" data-reveal style="--d:1">Out now on Steam</p>
-          <p class="world-desc" data-i18n="blak.desc" data-reveal style="--d:2">A blackjack roguelike where jokers bend the rules of the table. It started as a Clickteam Fusion prototype, and I rebuilt it in Godot for release.</p>
+          <p class="status" data-i18n="mario.status" data-reveal style="--d:1">Fan project</p>
+          <p class="world-desc" data-i18n="mario.desc" data-reveal style="--d:2">A level maker built with the pieces of Super Mario 3D World: playable Mario, a 3D course editor and local multiplayer with a crown for the winner. Movement, camera and animation match the original, state by state.</p>
           <dl class="specs" data-reveal style="--d:3">
-            <div class="spec" style="--c:#5ea9e2; --k:0"><dt data-i18n="spec.engine">Engine</dt><dd><svg aria-hidden="true"><use href="#i-godot"/></svg><span>Godot 4</span></dd></div>
-            <div class="spec" style="--c:#a9d3f2; --k:1"><dt data-i18n="spec.language">Language</dt><dd><span>GDScript</span></dd></div>
-            <div class="spec" style="--c:#c7d5e0; --k:2"><dt data-i18n="spec.steam">Achievements, cloud saves and controllers</dt><dd><svg aria-hidden="true"><use href="#i-steam"/></svg><span>Steamworks</span></dd></div>
+            <div class="spec" style="--c:#5ea9e2; --k:0"><dt data-i18n="spec.engine">Engine</dt><dd><svg aria-hidden="true"><use href="#i-godot"/></svg><span>Godot .NET</span></dd></div>
+            <div class="spec" style="--c:#a98bff; --k:1"><dt data-i18n="spec.language">Language</dt><dd><svg aria-hidden="true"><use href="#i-dotnet"/></svg><span>C#</span></dd></div>
           </dl>
-          <div class="world-actions" data-reveal style="--d:4">
-            <a class="btn btn-primary btn-lg magnetic" href="https://store.steampowered.com/app/4104890/" target="_blank" rel="noopener">
+          <dl class="facts facts--2 facts--small" data-reveal style="--d:3">
+            <div><dt data-i18n="fact.states">Player states matched so far</dt><dd>58/96</dd></div>
+          </dl>
+          <p class="world-note" data-i18n="mario.note" data-reveal style="--d:4">Non-commercial fan project, not affiliated with Nintendo. It can't be made public because it uses Nintendo's assets.</p>
+          <div class="world-actions" data-reveal style="--d:5">
+            <a class="btn btn-primary btn-lg magnetic" href="#contact">
               <span class="btn-burst" aria-hidden="true"><svg><use href="#burst"/></svg></span>
               <span class="btn-shine" aria-hidden="true"></span>
               <span data-i18n="more">About the project</span>
-              <span class="btn-tip" data-i18n="tip.steam">See the Steam page</span>
-              <span class="btn-ico" aria-hidden="true"><svg><use href="#ph-out"/></svg></span>
+              <span class="btn-tip" data-i18n="tip.private">Private project: contact me and I'll show it to you in depth</span>
+              <span class="btn-ico" aria-hidden="true"><svg><use href="#ph-chat"/></svg></span>
             </a>
           </div>
         </div>
         <div class="world-media">
-          <a class="tag-badge tag-badge--steam" data-reveal="pop" href="https://store.steampowered.com/app/4104890/" target="_blank" rel="noopener" aria-label="Steam Release">
+          <span class="tag-badge tag-badge--private" data-reveal="pop" aria-label="Private Project">
             <span class="tb-inner">
-              <svg class="sb-ring" viewBox="0 0 120 120" aria-hidden="true"><text><textPath href="#sb-circle" textLength="272" lengthAdjust="spacing" data-i18n="tag.steam">STEAM RELEASE · STEAM RELEASE · </textPath></text></svg>
-              <span class="sb-core" aria-hidden="true"><svg><use href="#i-steam"/></svg></span>
+              <svg class="sb-ring" viewBox="0 0 120 120" aria-hidden="true"><text><textPath href="#sb-circle" textLength="272" lengthAdjust="spacing" data-i18n="tag.private">PRIVATE PROJECT · PRIVATE PROJECT · </textPath></text></svg>
+              <span class="sb-core" aria-hidden="true"><svg><use href="#ph-lock"/></svg></span>
             </span>
-          </a>
-          <figure class="screen" data-video data-reveal="right">
-            <img src="assets/blakjalatro/screen.jpg" alt="Blakjalatro" onerror="this.remove()">
-            <video muted playsinline preload="none" aria-label="Blakjalatro gameplay" data-loops="assets/blakjalatro/loop-1.mp4 assets/blakjalatro/loop-2.mp4"><source src="assets/blakjalatro/loop-1.mp4" type="video/mp4"></video>
+          </span>
+          <figure class="screen checker checker--light" data-video data-reveal="right" style="--w-media: #1f5fb8">
+            <img src="assets/mario/screen.jpg" alt="Mario Maker 3D" onerror="this.remove()">
+            <video muted playsinline preload="none" aria-label="Mario Maker 3D gameplay" data-loops="assets/mario/loop-1.mp4 assets/mario/loop-2.mp4"><source src="assets/mario/loop-1.mp4" type="video/mp4"></video>
           </figure>
-          <a class="full-vid" data-reveal href="https://www.youtube.com/watch?v=HepTb-QJRHs" target="_blank" rel="noopener">
-            <span class="fv-thumb"><img src="https://i.ytimg.com/vi/HepTb-QJRHs/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/HepTb-QJRHs/hqdefault.jpg'"><span class="fv-play" aria-hidden="true"></span><span class="fv-dur">4:25</span></span>
+          <a class="full-vid" data-reveal href="https://www.youtube.com/watch?v=cJBoiGfuoHI" target="_blank" rel="noopener">
+            <span class="fv-thumb"><img src="https://i.ytimg.com/vi/cJBoiGfuoHI/maxresdefault.jpg" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/cJBoiGfuoHI/hqdefault.jpg'"><span class="fv-play" aria-hidden="true"></span><span class="fv-dur">7:18</span></span>
             <span class="fv-text">
               <span class="fv-kicker"><svg aria-hidden="true"><use href="#ph-youtube"/></svg>YouTube</span>
               <span class="fv-title" data-i18n="watch">Watch the full video</span>
-              <span class="fv-sub"><span data-i18n="fv.sub">Full showcase</span>, 4:25</span>
+              <span class="fv-sub"><span data-i18n="fv.sub">Full showcase</span>, 7:18</span>
             </span>
             <svg class="fv-out" aria-hidden="true"><use href="#ph-out"/></svg>
           </a>
-          <div class="shots-wrap">
+          <div class="shots-wrap shots-wrap--2">
             <button class="icon-btn shots-nav shots-prev" type="button" aria-label="Previous screenshots" data-i18n-label="shots.prev"><svg aria-hidden="true"><use href="#ph-left"/></svg></button>
             <div class="shots">
-              <div class="shot" data-reveal="deal" style="--d:0"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/blakjalatro/shot-1.jpg"><img data-shot="assets/blakjalatro/shot-1.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot" data-reveal="deal" style="--d:1"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/blakjalatro/shot-2.jpg"><img data-shot="assets/blakjalatro/shot-2.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot" data-reveal="deal" style="--d:2"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/blakjalatro/shot-3.jpg"><img data-shot="assets/blakjalatro/shot-3.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-4.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-5.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-6.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-7.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-8.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-9.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-10.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-11.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-12.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-13.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-14.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-15.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
-              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/blakjalatro/shot-16.jpg" alt="Blakjalatro gameplay" decoding="async"></figure></div>
+              <div class="shot" data-reveal="deal" style="--d:0"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/mario/shot-1.jpg"><img data-shot="assets/mario/shot-1.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot" data-reveal="deal" style="--d:1"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/mario/shot-2.jpg"><img data-shot="assets/mario/shot-2.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot" data-reveal="deal" style="--d:2"><figure class="slot" data-tilt data-hint="Captura 1920x1080: assets/mario/shot-3.jpg"><img data-shot="assets/mario/shot-3.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-4.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-5.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-6.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-7.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-8.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-9.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-10.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-11.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-12.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
+              <div class="shot is-optional" data-reveal="deal" style="--d:3"><figure class="slot" data-tilt><img data-shot="assets/mario/shot-13.jpg" alt="Mario Maker 3D screenshot" decoding="async"></figure></div>
             </div>
             <button class="icon-btn shots-nav shots-next" type="button" aria-label="Next screenshots" data-i18n-label="shots.next"><svg aria-hidden="true"><use href="#ph-right"/></svg></button>
           </div>
